@@ -1,11 +1,19 @@
 import { useState, type FormEvent } from "react";
-import { CarFront, MessageCircle, Phone, Users } from "lucide-react";
+import { Bus, Car, CarFront, CarTaxiFront, MessageCircle, Phone, Users } from "lucide-react";
 import { bookingMessage, fare, whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
 import { photo, PhotoStrip, useFx, Words } from "./fx";
+import { Band, Faq, Steps } from "./sections";
 
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question.`);
 const rupees = (n: number) => `Rs ${n.toLocaleString("en-IN")}`;
+
+const icons = { hatch: Car, sedan: CarTaxiFront, suv: CarFront, van: Bus };
+
+function Icon({ id }: { id: string }) {
+  const Shape = icons[id as keyof typeof icons] ?? Car;
+  return <Shape size={72} strokeWidth={1.2} className="bob text-taxi" aria-hidden />;
+}
 
 export default function App() {
   useFx();
@@ -105,12 +113,12 @@ export default function App() {
 
       <div className="py-4"><PhotoStrip names={["s1", "s2", "s3", "s4", "s5", "s6"]} /></div>
 
-        <section id="cars" className="wrap pb-14">
+        <section id="cars" className="wrap py-14">
           <h2 className="title" data-reveal>Our cars</h2>
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {PLACE.cars.map((c) => (
               <article key={c.id} data-reveal data-tilt className="rounded-xl border border-line bg-white p-5">
-                <div className="ph -mx-5 -mt-5 mb-4 grid aspect-[16/9] place-items-center rounded-t-xl [--ph-a:var(--color-navy)] [--ph-b:oklch(42%_0.09_255)]"><CarFront size={72} strokeWidth={1.2} className="bob text-taxi" aria-hidden /></div>
+                <div className="ph -mx-5 -mt-5 mb-4 grid aspect-[16/9] place-items-center rounded-t-xl [--ph-a:var(--color-navy)] [--ph-b:oklch(42%_0.09_255)]"><Icon id={c.id} /></div>
                 <h3 className="mt-3 text-lg font-bold">{c.name}</h3>
                 <p className="flex items-center gap-2 text-sm text-muted"><Users size={16} aria-hidden />{c.seats} seats</p>
                 <p className="mt-2 font-semibold">Rs {c.perKm} per km</p>
@@ -118,6 +126,9 @@ export default function App() {
             ))}
           </div>
         </section>
+        <Steps title="How a ride works" steps={[["Check the fare","Choose the place, car and trip type."],["Send the booking","Add pickup, date and time and send on WhatsApp."],["Ride","The operator confirms and the driver picks you up."]]} />
+        <Faq items={[["Is the fare final?","It is an estimate from distance and rate. Tolls and parking are extra."],["Do I pay online?","No. This website takes no payment."],["My place is not in the list.","Message on WhatsApp with the place name and ask for a fare."],["Can I book a round trip?","Yes. Choose round trip and the fare counts both directions."]]} />
+        <Band image="s2" title="Where to next?"><a href="#book">Book a cab</a></Band>
       </main>
 
       <footer id="contact" className="bg-navy pb-24 pt-8 text-sm text-white/80 md:pb-8">

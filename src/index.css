@@ -36,3 +36,6 @@ body { background: var(--color-page); color: var(--color-ink); }
 }
 
 :focus-visible { outline: 3px solid oklch(62% 0.17 250); outline-offset: 2px; }
+
+:root { --accent: var(--color-taxi); --on-accent: var(--color-ink); --surface: #fff; }
+section[id] { scroll-margin-top: 4.5rem; }
