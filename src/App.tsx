@@ -1,0 +1,129 @@
+import { useState, type FormEvent } from "react";
+import { CarFront, MessageCircle, Phone, Users } from "lucide-react";
+import { bookingMessage, fare, whatsappUrl } from "./logic.js";
+import { DEVELOPER, PLACE } from "./site";
+
+const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question.`);
+const rupees = (n: number) => `Rs ${n.toLocaleString("en-IN")}`;
+
+export default function App() {
+  const [routeName, setRoute] = useState(PLACE.routes[0].name);
+  const [carId, setCar] = useState("sedan");
+  const [round, setRound] = useState(false);
+  const route = PLACE.routes.find((r) => r.name === routeName) ?? PLACE.routes[0];
+  const car = PLACE.cars.find((c) => c.id === carId) ?? PLACE.cars[0];
+  const total = fare(route.km, car.perKm, round);
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+
+  const book = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(e.currentTarget)) as { name: string; pickup: string; date: string; time: string };
+    const trip = { route: route.name, car: car.name, round, total };
+    window.open(whatsappUrl(PLACE.phone, bookingMessage(PLACE.name, trip, v)), "_blank", "noopener");
+  };
+
+  const pickRoute = (name: string) => {
+    setRoute(name);
+    document.getElementById("book")?.scrollIntoView();
+  };
+
+  return (
+    <>
+      <p className="bg-taxi px-4 py-2 text-center text-sm font-semibold">Sample website. Name, address, distances and rates are placeholders.</p>
+
+      <div className="bg-navy text-white">
+        <header className="wrap flex items-center justify-between gap-3 py-4">
+          <a href="#top" className="flex items-center gap-2 text-xl font-extrabold"><CarFront className="text-taxi" aria-hidden />{PLACE.name}</a>
+          <nav className="hidden gap-6 text-sm font-semibold md:flex">
+            <a href="#routes">Routes</a><a href="#cars">Cars</a><a href="#contact">Contact</a>
+          </nav>
+          <a className="btn btn-taxi" href="#book">Book a cab</a>
+        </header>
+
+        <section id="top" className="wrap grid items-center gap-10 py-10 md:py-16 lg:grid-cols-2">
+          <div>
+            <p className="font-semibold text-taxi">{PLACE.tagline}</p>
+            <h1 className="mt-4 text-5xl font-extrabold leading-tight tracking-tight md:text-7xl">Know the fare <span className="text-taxi">before you go.</span></h1>
+            <p className="mt-5 max-w-md text-lg text-white/75">Choose where you are going and which car. See the estimate, then send the booking on WhatsApp.</p>
+            <p className="mt-4 text-sm text-white/75">{PLACE.hoursText}</p>
+          </div>
+
+          <form id="book" onSubmit={book} className="grid scroll-mt-4 gap-4 rounded-2xl bg-white p-5 text-ink shadow-xl sm:p-6">
+            <label className="label">Going to
+              <select className="field" value={routeName} onChange={(e) => setRoute(e.target.value)}>
+                {PLACE.routes.map((r) => <option key={r.name} value={r.name}>{r.name} ({r.km} km)</option>)}
+              </select>
+            </label>
+            <div className="grid grid-cols-2 gap-3">
+              <label className="label">Car
+                <select className="field" value={carId} onChange={(e) => setCar(e.target.value)}>
+                  {PLACE.cars.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+                </select>
+              </label>
+              <label className="label">Trip
+                <select className="field" value={round ? "round" : "one"} onChange={(e) => setRound(e.target.value === "round")}>
+                  <option value="one">One way</option><option value="round">Round trip</option>
+                </select>
+              </label>
+            </div>
+            <p className="rounded-lg bg-navy px-4 py-3 text-white" aria-live="polite">
+              <span className="block text-sm text-white/75">Estimated fare</span>
+              <strong className="text-3xl text-taxi">{rupees(total)}</strong>
+              <span className="block text-sm text-white/75">{route.km * (round ? 2 : 1)} km at Rs {car.perKm} per km. Tolls and parking extra.</span>
+            </p>
+            <label className="label">Your name<input className="field" name="name" required maxLength={60} pattern=".*\S.*" autoComplete="name" /></label>
+            <label className="label">Pickup point<input className="field" name="pickup" required maxLength={120} pattern=".*\S.*" /></label>
+            <div className="grid grid-cols-2 gap-3">
+              <label className="label">Date<input className="field" name="date" type="date" required min={today} defaultValue={today} /></label>
+              <label className="label">Time<input className="field" name="time" type="time" required defaultValue="06:00" /></label>
+            </div>
+            <button className="btn btn-taxi" type="submit"><MessageCircle size={18} aria-hidden />Book on WhatsApp</button>
+          </form>
+        </section>
+        <div className="road" aria-hidden />
+      </div>
+
+      <main>
+        <section id="routes" className="wrap py-14">
+          <h2 className="title">Popular routes</h2>
+          <p className="mt-2 text-muted">One way fare in a sedan. Tap a route to use it.</p>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {PLACE.routes.map((r) => (
+              <button key={r.name} type="button" onClick={() => pickRoute(r.name)} className="flex min-h-20 cursor-pointer items-center justify-between gap-3 rounded-xl border border-line bg-white p-5 text-left transition hover:-translate-y-1 hover:border-navy">
+                <span><strong className="block">Bokaro to {r.name}</strong><span className="text-sm text-muted">About {r.km} km</span></span>
+                <strong className="shrink-0 text-lg">{rupees(fare(r.km, PLACE.cars[1].perKm, false))}</strong>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section id="cars" className="wrap pb-14">
+          <h2 className="title">Our cars</h2>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {PLACE.cars.map((c) => (
+              <article key={c.id} className="rounded-xl border border-line bg-white p-5">
+                <CarFront size={36} aria-hidden />
+                <h3 className="mt-3 text-lg font-bold">{c.name}</h3>
+                <p className="flex items-center gap-2 text-sm text-muted"><Users size={16} aria-hidden />{c.seats} seats</p>
+                <p className="mt-2 font-semibold">Rs {c.perKm} per km</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <footer id="contact" className="bg-navy pb-24 pt-8 text-sm text-white/80 md:pb-8">
+        <div className="wrap flex flex-wrap justify-between gap-3">
+          <p><strong className="block text-white">{PLACE.name}</strong>{PLACE.address}</p>
+          <p>Website by <a className="font-bold text-taxi underline" href={whatsappUrl(DEVELOPER.phone, `I want a website like ${PLACE.name}.`)} target="_blank" rel="noreferrer">{DEVELOPER.name}</a></p>
+        </div>
+      </footer>
+
+      <nav aria-label="Quick actions" className="fixed inset-x-0 bottom-0 flex gap-2 border-t border-line bg-white p-3 md:hidden">
+        {PLACE.phone && <a className="btn flex-1" href={`tel:+91${PLACE.phone}`}><Phone size={18} aria-hidden />Call</a>}
+        <a className="btn flex-1" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp</a>
+        <a className="btn btn-taxi flex-1" href="#book">Book a cab</a>
+      </nav>
+    </>
+  );
+}
