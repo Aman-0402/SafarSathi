@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./fx.css";
 @import "@fontsource-variable/sora";
 
 @theme {
@@ -15,7 +16,7 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; } }
 body { background: var(--color-page); color: var(--color-ink); }
 
-@utility wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+@utility wrap { @apply mx-auto w-full max-w-[1550px] px-4 sm:px-6 lg:px-10 xl:px-14; }
 @utility label { @apply grid gap-1 text-sm font-semibold; }
 @utility field { @apply min-h-11 w-full min-w-0 rounded-lg border border-line bg-white px-3 text-base font-normal text-ink; }
 @utility title { @apply text-3xl font-extrabold tracking-tight md:text-4xl; }
@@ -23,6 +24,9 @@ body { background: var(--color-page); color: var(--color-ink); }
 /* The dashed road under the hero moves towards the left. */
 @keyframes drive { to { background-position: -4rem 0; } }
 .road { height: 0.4rem; background: repeating-linear-gradient(90deg, var(--color-taxi) 0 2rem, transparent 2rem 4rem); animation: drive 1s linear infinite; }
+
+@keyframes bob { 50% { transform: translateX(0.6rem); } }
+.bob { animation: bob 2.4s ease-in-out infinite; }
 
 @layer components {
   .btn { display: inline-flex; min-height: 2.75rem; cursor: pointer; align-items: center; justify-content: center; gap: 0.5rem;

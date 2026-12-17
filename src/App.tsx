@@ -2,11 +2,13 @@ import { useState, type FormEvent } from "react";
 import { CarFront, MessageCircle, Phone, Users } from "lucide-react";
 import { bookingMessage, fare, whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
+import { photo, PhotoStrip, useFx, Words } from "./fx";
 
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question.`);
 const rupees = (n: number) => `Rs ${n.toLocaleString("en-IN")}`;
 
 export default function App() {
+  useFx();
   const [routeName, setRoute] = useState(PLACE.routes[0].name);
   const [carId, setCar] = useState("sedan");
   const [round, setRound] = useState(false);
@@ -29,6 +31,7 @@ export default function App() {
 
   return (
     <>
+      <div className="progress bg-taxi" aria-hidden />
       <p className="bg-taxi px-4 py-2 text-center text-sm font-semibold">Sample website. Name, address, distances and rates are placeholders.</p>
 
       <div className="bg-navy text-white">
@@ -40,10 +43,12 @@ export default function App() {
           <a className="btn btn-taxi" href="#book">Book a cab</a>
         </header>
 
-        <section id="top" className="wrap grid items-center gap-10 py-10 md:py-16 lg:grid-cols-2">
+        <section id="top" className="hero-photo py-10 md:py-16 [--shade:linear-gradient(90deg,color-mix(in_oklab,var(--color-navy)_92%,transparent),color-mix(in_oklab,var(--color-navy)_55%,transparent))]">
+          <img src={photo("hero")} alt="" fetchPriority="high" />
+          <div className="wrap grid items-center gap-10 lg:grid-cols-[3fr_2fr]">
           <div>
             <p className="font-semibold text-taxi">{PLACE.tagline}</p>
-            <h1 className="mt-4 text-5xl font-extrabold leading-tight tracking-tight md:text-7xl">Know the fare <span className="text-taxi">before you go.</span></h1>
+            <h1 className="mt-4 text-5xl font-extrabold leading-tight tracking-tight md:text-7xl"><Words text="Know the fare" /> <span className="text-taxi"><Words text="before you go." from={3} /></span></h1>
             <p className="mt-5 max-w-md text-lg text-white/75">Choose where you are going and which car. See the estimate, then send the booking on WhatsApp.</p>
             <p className="mt-4 text-sm text-white/75">{PLACE.hoursText}</p>
           </div>
@@ -79,17 +84,18 @@ export default function App() {
             </div>
             <button className="btn btn-taxi" type="submit"><MessageCircle size={18} aria-hidden />Book on WhatsApp</button>
           </form>
+          </div>
         </section>
         <div className="road" aria-hidden />
       </div>
 
       <main>
         <section id="routes" className="wrap py-14">
-          <h2 className="title">Popular routes</h2>
+          <h2 className="title" data-reveal>Popular routes</h2>
           <p className="mt-2 text-muted">One way fare in a sedan. Tap a route to use it.</p>
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {PLACE.routes.map((r) => (
-              <button key={r.name} type="button" onClick={() => pickRoute(r.name)} className="flex min-h-20 cursor-pointer items-center justify-between gap-3 rounded-xl border border-line bg-white p-5 text-left transition hover:-translate-y-1 hover:border-navy">
+              <button key={r.name} data-reveal="zoom" type="button" onClick={() => pickRoute(r.name)} className="flex min-h-20 cursor-pointer items-center justify-between gap-3 rounded-xl border border-line bg-white p-5 text-left hover:border-navy">
                 <span><strong className="block">Bokaro to {r.name}</strong><span className="text-sm text-muted">About {r.km} km</span></span>
                 <strong className="shrink-0 text-lg">{rupees(fare(r.km, PLACE.cars[1].perKm, false))}</strong>
               </button>
@@ -97,12 +103,14 @@ export default function App() {
           </div>
         </section>
 
+      <div className="py-4"><PhotoStrip names={["s1", "s2", "s3", "s4", "s5", "s6"]} /></div>
+
         <section id="cars" className="wrap pb-14">
-          <h2 className="title">Our cars</h2>
+          <h2 className="title" data-reveal>Our cars</h2>
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {PLACE.cars.map((c) => (
-              <article key={c.id} className="rounded-xl border border-line bg-white p-5">
-                <CarFront size={36} aria-hidden />
+              <article key={c.id} data-reveal data-tilt className="rounded-xl border border-line bg-white p-5">
+                <div className="ph -mx-5 -mt-5 mb-4 grid aspect-[16/9] place-items-center rounded-t-xl [--ph-a:var(--color-navy)] [--ph-b:oklch(42%_0.09_255)]"><CarFront size={72} strokeWidth={1.2} className="bob text-taxi" aria-hidden /></div>
                 <h3 className="mt-3 text-lg font-bold">{c.name}</h3>
                 <p className="flex items-center gap-2 text-sm text-muted"><Users size={16} aria-hidden />{c.seats} seats</p>
                 <p className="mt-2 font-semibold">Rs {c.perKm} per km</p>
