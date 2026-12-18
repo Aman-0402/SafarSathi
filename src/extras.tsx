@@ -7,10 +7,10 @@ import { href } from "./nav";
 export const WORDS = ["Safar", "Sathi", "Highway", "Sunrise", "Airport", "Yatra"];
 
 export const STATS = [
-  { label: "Popular routes", to: PLACE.routes.length },
+  { label: "Per km, starting from", to: Math.min(...PLACE.cars.map((c) => c.perKm)), prefix: "Rs " },
+  { label: "Popular routes with fares", to: PLACE.routes.length },
   { label: "Cars to choose from", to: PLACE.cars.length },
-  { label: "Furthest trip (km)", to: Math.max(...PLACE.routes.map((r) => r.km)) },
-  { label: "Booking hours a day", to: 24 },
+  { label: "Hours a day to book", to: 24 },
 ];
 
 const speed = 45; // km an hour on a normal day, used only for the time estimate
@@ -48,7 +48,7 @@ export function TripMap() {
               <path d={path} fill="none" stroke="rgb(255 255 255 / .18)" strokeWidth="6" strokeLinecap="round" />
               <path d={path} fill="none" stroke="var(--color-taxi)" strokeWidth="6" strokeLinecap="round" strokeDasharray="12 14" className="route-draw" style={{ animationDuration: `${secs}s` }} />
               <circle cx="40" cy="150" r="10" fill="#fff" /><circle cx="640" cy="110" r="10" fill="var(--color-taxi)" />
-              <text x="40" y="182" fill="#fff" fontSize="18" fontWeight="700" textAnchor="middle">Bokaro</text>
+              <text x="40" y="206" fill="#fff" fontSize="18" fontWeight="700" textAnchor="middle">Bokaro</text>
               <text x="640" y="142" fill="#fff" fontSize="18" fontWeight="700" textAnchor="end">{route.name}</text>
             </svg>
             <span className="route-car" style={{ animationDuration: `${secs}s`, offsetPath: `path("${path}")` }}><CarFront size={30} /></span>

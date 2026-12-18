@@ -10,6 +10,8 @@ const carIcon = { hatch: Car, sedan: CarTaxiFront, suv: CarFront, van: Bus };
 // A route link from the Rides page opens Home with that route already chosen.
 const initialRoute = PLACE.routes.find((r) => r.name === new URLSearchParams(location.search).get("route"))?.name ?? PLACE.routes[0].name;
 
+const initialCar = PLACE.cars.find((c) => c.id === new URLSearchParams(location.search).get("car"))?.id ?? "sedan";
+
 const TRUST = [
   [BadgeCheck, "Fare shown before you book"],
   [MessageCircle, "Booking goes to WhatsApp"],
@@ -20,7 +22,7 @@ const TRUST = [
 /** Home hero: promise, quick route picks and the fare and booking card. */
 export function Hero() {
   const [routeName, setRoute] = useState(initialRoute);
-  const [carId, setCar] = useState("sedan");
+  const [carId, setCar] = useState(initialCar);
   const [round, setRound] = useState(false);
   const route = PLACE.routes.find((r) => r.name === routeName) ?? PLACE.routes[0];
   const car = PLACE.cars.find((c) => c.id === carId) ?? PLACE.cars[0];

@@ -48,6 +48,7 @@ To add a page: copy a `<slug>/index.html`, set `data-page`, add it to `input` in
 | File | What it holds |
 |---|---|
 | `src/site.ts` | Name, phone, address, hours, prices, "Website by" line. Start here to adapt it for a client. |
+| `src/home.tsx`, `src/home.css` | Home cards: `TripKinds`, `Fleet`, and the shared `FAQ_ITEMS`. |
 | `src/hero.tsx` | Home hero and booking card (state for route, car, trip). |
 | `src/App.tsx` | All four pages (home, rides, about, contact) plus the shared header, footer and phone bar. `page` decides which one renders. |
 | `src/nav.ts` | `page` (read from `data-page` on the html element) and `href()` for links that work under the base path |
@@ -74,6 +75,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-18: Home sections below the hero redone. New order: photo strip, stats (rate, routes, cars, hours), "Trips we do" cards, "Your trip, mapped", "Pick your car" cards (sample fare to the first route, link opens the form with that car through `?car=`), word band, how it works, common questions, closing band with a WhatsApp button. Code in `src/home.tsx` and `src/home.css`; the questions are shared with About (`FAQ_ITEMS`). Fixed the second word-band row, which was invisible, and the car covering the "Bokaro" label on the map. axe: 0 violations.
 - 2026-12-18: Home hero redone (`src/hero.tsx`, `src/hero.css`): live hours pill, two buttons, popular-trip chips that set the route, trust list (only claims the site already makes), and a booking card with car picker cards, a one way / round trip switch and a fare box. axe reports 0 violations. Intro taxi made smooth: slow suspension roll instead of a fast bounce, slower wheel spin, no rotation pops while driving in, GPU-friendly road dashes (moved with transform, not background-position).
 - 2026-12-18: loading animation redone to look realistic: SVG taxi with glass, silhouettes, gloss, checker stripe, spinning rims, headlight beam and exhaust; layered dusk skyline, tree line and street lamps with parallax and camera sway; speed lines; the taxi drives off as the curtain lifts.
 - 2026-12-18: accessibility and speed pass, plus a welcome animation.

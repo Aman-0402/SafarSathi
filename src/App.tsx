@@ -7,6 +7,7 @@ import { href, page } from "./nav";
 import { Marquee, Stats, useFlair } from "./flair";
 import { TripMap, STATS, WORDS } from "./extras";
 import { Hero } from "./hero";
+import { Fleet, TripKinds, FAQ_ITEMS } from "./home";
 
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question.`);
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
@@ -59,11 +60,14 @@ export default function App() {
       <div className="py-4"><PhotoStrip names={["s1", "s2", "s3", "s4", "s5", "s6"]} /></div>
 
         <Stats items={STATS} />
+        <TripKinds />
         <TripMap />
+        <Fleet />
         <Marquee words={WORDS} />
 
         <Steps title="How a ride works" steps={[["Check the fare","Choose the place, car and trip type."],["Send the booking","Add pickup, date and time and send on WhatsApp."],["Ride","The operator confirms and the driver picks you up."]]} />
-            <Band image="s2" title="Where to next?"><a href="#book">Book a cab</a></Band>
+            <Faq items={FAQ_ITEMS} />
+            <Band image="s2" title="Ready for your ride?"><a href="#book">Book a cab</a><a href={hello} target="_blank" rel="noreferrer">Ask on WhatsApp<span className="sr-only"> (opens in a new tab)</span></a></Band>
           </>
         )}
 
@@ -109,7 +113,7 @@ export default function App() {
               </div>
               <Pic name="s5" alt="" className="zoom aspect-[4/3] rounded-2xl" />
             </section>
-        <Faq items={[["Is the fare final?","It is an estimate from distance and rate. Tolls and parking are extra."],["Do I pay online?","No. This website takes no payment."],["My place is not in the list.","Message on WhatsApp with the place name and ask for a fare."],["Can I book a round trip?","Yes. Choose round trip and the fare counts both directions."]]} />
+        <Faq items={FAQ_ITEMS} />
           </>
         )}
 
