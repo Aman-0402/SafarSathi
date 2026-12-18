@@ -5,6 +5,7 @@ export const PLACE = {
   // 10-digit mobile without +91. Empty: WhatsApp asks which contact, Call is hidden.
   phone: "",
   address: "Sector 4, Bokaro Steel City, Jharkhand (sample address)",
+  mapQuery: "Sector 4, Bokaro Steel City",
   hoursText: "Bookings 24 hours, every day",
   // Sample rates in rupees per km.
   cars: [

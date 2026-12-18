@@ -1,11 +1,17 @@
 import { useState, type FormEvent } from "react";
-import { Bus, Car, CarFront, CarTaxiFront, MessageCircle, Phone, Users } from "lucide-react";
+import { Bus, Car, CarFront, CarTaxiFront, MapPin, MessageCircle, Phone, Users } from "lucide-react";
 import { bookingMessage, fare, whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
-import { photo, PhotoStrip, useFx, Words } from "./fx";
+import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
 import { Band, Faq, Steps } from "./sections";
+import { href, page } from "./nav";
 
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question.`);
+const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
+const NAV = [["Home", ""], ["Routes and cars", "rides/"], ["About", "about/"], ["Contact", "contact/"]] as const;
+const current = { home: "", main: "rides/", about: "about/", contact: "contact/" }[page];
+// A route link from the Rides page opens Home with that route already chosen.
+const initialRoute = PLACE.routes.find((r) => r.name === new URLSearchParams(location.search).get("route"))?.name ?? PLACE.routes[0].name;
 const rupees = (n: number) => `Rs ${n.toLocaleString("en-IN")}`;
 
 const icons = { hatch: Car, sedan: CarTaxiFront, suv: CarFront, van: Bus };
@@ -17,7 +23,7 @@ function Icon({ id }: { id: string }) {
 
 export default function App() {
   useFx();
-  const [routeName, setRoute] = useState(PLACE.routes[0].name);
+  const [routeName, setRoute] = useState(initialRoute);
   const [carId, setCar] = useState("sedan");
   const [round, setRound] = useState(false);
   const route = PLACE.routes.find((r) => r.name === routeName) ?? PLACE.routes[0];
@@ -32,25 +38,36 @@ export default function App() {
     window.open(whatsappUrl(PLACE.phone, bookingMessage(PLACE.name, trip, v)), "_blank", "noopener");
   };
 
-  const pickRoute = (name: string) => {
-    setRoute(name);
-    document.getElementById("book")?.scrollIntoView();
-  };
+
+  const Head = ({ title, text, image }: { title: string; text: string; image: string }) => (
+    <section className="hero-photo flex min-h-[34svh] items-center bg-navy py-12 text-white [--shade:linear-gradient(90deg,color-mix(in_oklab,var(--color-navy)_92%,transparent),color-mix(in_oklab,var(--color-navy)_55%,transparent))]">
+      <img src={photo(image)} alt="" fetchPriority="high" />
+      <div className="wrap relative">
+        <h1 className="text-5xl font-extrabold leading-tight md:text-7xl"><Words text={title} /></h1>
+        <p className="mt-3 max-w-xl text-lg text-white/80">{text}</p>
+      </div>
+    </section>
+  );
 
   return (
     <>
       <p className="bg-taxi px-4 py-2 text-center text-sm font-semibold">Sample website. Name, address, distances and rates are placeholders.</p>
 
-      <div className="bg-navy text-white">
-        <header className="wrap flex items-center justify-between gap-3 py-4">
-          <a href="#top" className="flex items-center gap-2 text-xl font-extrabold"><CarFront className="text-taxi" aria-hidden />{PLACE.name}</a>
-          <nav className="hidden gap-6 text-sm font-semibold md:flex">
-            <a href="#routes">Routes</a><a href="#cars">Cars</a><a href="#contact">Contact</a>
+      <header className="sticky top-0 z-20 bg-navy/95 text-white backdrop-blur">
+        <div className="wrap flex items-center justify-between gap-3 py-3">
+          <a href={href("")} className="flex items-center gap-2 text-xl font-extrabold"><CarFront className="text-taxi" aria-hidden />{PLACE.name}</a>
+          <nav aria-label="Pages" className="hidden gap-6 text-sm font-semibold md:flex">
+            {NAV.map(([label, slug]) => <a key={label} href={href(slug)} aria-current={slug === current ? "page" : undefined} className="navlink">{label}</a>)}
           </nav>
-          <a className="btn btn-taxi" href="#book">Book a cab</a>
-        </header>
+          <a className="btn btn-taxi" href={page === "home" ? "#book" : href("#book")}>Book a cab</a>
+        </div>
+      </header>
 
-        <section id="top" className="hero-photo py-10 md:py-16 [--shade:linear-gradient(90deg,color-mix(in_oklab,var(--color-navy)_92%,transparent),color-mix(in_oklab,var(--color-navy)_55%,transparent))]">
+      <main>
+        {page === "home" && (
+          <>
+            <div className="bg-navy text-white">
+        <section className="hero-photo py-10 md:py-16 [--shade:linear-gradient(90deg,color-mix(in_oklab,var(--color-navy)_92%,transparent),color-mix(in_oklab,var(--color-navy)_55%,transparent))]">
           <img src={photo("hero")} alt="" fetchPriority="high" />
           <div className="wrap grid items-center gap-10 lg:grid-cols-[3fr_2fr]">
           <div>
@@ -60,7 +77,7 @@ export default function App() {
             <p className="mt-4 text-sm text-white/75">{PLACE.hoursText}</p>
           </div>
 
-          <form id="book" onSubmit={book} className="grid scroll-mt-4 gap-4 rounded-2xl bg-white p-5 text-ink shadow-xl sm:p-6">
+          <form id="book" onSubmit={book} className="grid scroll-mt-20 gap-4 rounded-2xl bg-white p-5 text-ink shadow-xl sm:p-6">
             <label className="label">Going to
               <select className="field" value={routeName} onChange={(e) => setRoute(e.target.value)}>
                 {PLACE.routes.map((r) => <option key={r.name} value={r.name}>{r.name} ({r.km} km)</option>)}
@@ -93,26 +110,33 @@ export default function App() {
           </form>
           </div>
         </section>
-        <div className="road" aria-hidden />
-      </div>
+              <div className="road" aria-hidden />
+            </div>
 
-      <main>
-        <section id="routes" className="wrap py-14">
+      <div className="py-4"><PhotoStrip names={["s1", "s2", "s3", "s4", "s5", "s6"]} /></div>
+
+        <Steps title="How a ride works" steps={[["Check the fare","Choose the place, car and trip type."],["Send the booking","Add pickup, date and time and send on WhatsApp."],["Ride","The operator confirms and the driver picks you up."]]} />
+            <Band image="s2" title="Where to next?"><a href="#book">Book a cab</a></Band>
+          </>
+        )}
+
+        {page === "main" && (
+          <>
+            <Head title="Routes and cars" text="Popular trips with fares, and the cars we send." image="s3" />
+        <section className="wrap py-14">
           <h2 className="title" data-reveal>Popular routes</h2>
-          <p className="mt-2 text-muted">One way fare in a sedan. Tap a route to use it.</p>
+          <p className="mt-2 text-muted">One way fare in a sedan. Tap a route to get a booking form for it.</p>
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {PLACE.routes.map((r) => (
-              <button key={r.name} data-reveal="zoom" type="button" onClick={() => pickRoute(r.name)} className="flex min-h-20 cursor-pointer items-center justify-between gap-3 rounded-xl border border-line bg-white p-5 text-left hover:border-navy">
+              <a key={r.name} data-reveal="zoom" href={href(`?route=${encodeURIComponent(r.name)}#book`)} className="flex min-h-20 cursor-pointer items-center justify-between gap-3 rounded-xl border border-line bg-white p-5 text-left hover:border-navy">
                 <span><strong className="block">Bokaro to {r.name}</strong><span className="text-sm text-muted">About {r.km} km</span></span>
                 <strong className="shrink-0 text-lg">{rupees(fare(r.km, PLACE.cars[1].perKm, false))}</strong>
-              </button>
+              </a>
             ))}
           </div>
         </section>
 
-      <div className="py-4"><PhotoStrip names={["s1", "s2", "s3", "s4", "s5", "s6"]} /></div>
-
-        <section id="cars" className="wrap py-14">
+        <section className="wrap py-14">
           <h2 className="title" data-reveal>Our cars</h2>
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {PLACE.cars.map((c) => (
@@ -125,22 +149,68 @@ export default function App() {
             ))}
           </div>
         </section>
-        <Steps title="How a ride works" steps={[["Check the fare","Choose the place, car and trip type."],["Send the booking","Add pickup, date and time and send on WhatsApp."],["Ride","The operator confirms and the driver picks you up."]]} />
+          </>
+        )}
+
+        {page === "about" && (
+          <>
+            <Head title="About us" text="Local drivers, clear fares, no surprises." image="s4" />
+            <section className="wrap grid items-center gap-10 py-14 lg:grid-cols-2">
+              <div data-reveal>
+                <h2 className="title">Drivers who know the road</h2>
+                <p className="mt-4 text-lg text-muted">
+                  SafarSathi is a sample taxi service. Replace this with the owner's story: how many cars, how long in business and where you go.
+                </p>
+                <p className="mt-3 text-lg text-muted">Everything on this page is placeholder text and stock photography.</p>
+              </div>
+              <Pic name="s5" alt="" className="zoom aspect-[4/3] rounded-2xl" />
+            </section>
         <Faq items={[["Is the fare final?","It is an estimate from distance and rate. Tolls and parking are extra."],["Do I pay online?","No. This website takes no payment."],["My place is not in the list.","Message on WhatsApp with the place name and ask for a fare."],["Can I book a round trip?","Yes. Choose round trip and the fare counts both directions."]]} />
-        <Band image="s2" title="Where to next?"><a href="#book">Book a cab</a></Band>
+          </>
+        )}
+
+        {page === "contact" && (
+          <>
+            <Head title="Contact" text="Book by WhatsApp or find our office." image="s6" />
+            <section className="wrap grid gap-8 py-14 md:grid-cols-3">
+              <div data-reveal>
+                <h2 className="text-2xl font-extrabold">Hours</h2>
+                <p className="mt-2 text-lg">{PLACE.hoursText}</p>
+              </div>
+              <div data-reveal>
+                <h2 className="text-2xl font-extrabold">Office</h2>
+                <p className="mt-2 text-lg text-muted">{PLACE.address}</p>
+                <a className="btn mt-4" href={directions} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden />Open in Google Maps</a>
+              </div>
+              <div data-reveal>
+                <h2 className="text-2xl font-extrabold">Ask us</h2>
+                <p className="mt-2 text-lg text-muted">Fares for places not on the list, tours or airport pickups.</p>
+                <a className="btn btn-taxi mt-4" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp</a>
+              </div>
+            </section>
+            <Band image="s2" title="Where to next?"><a href={href("#book")}>Book a cab</a></Band>
+          </>
+        )}
       </main>
 
-      <footer id="contact" className="bg-navy pb-24 pt-8 text-sm text-white/80 md:pb-8">
-        <div className="wrap flex flex-wrap justify-between gap-3">
-          <p><strong className="block text-white">{PLACE.name}</strong>{PLACE.address}</p>
-          <p>Website by <a className="font-bold text-taxi underline" href={whatsappUrl(DEVELOPER.phone, `I want a website like ${PLACE.name}.`)} target="_blank" rel="noreferrer">{DEVELOPER.name}</a></p>
+      <footer className="bg-navy pb-24 pt-8 text-sm text-white/80 md:pb-8">
+        <div className="wrap grid gap-6 md:grid-cols-3">
+          <div>
+            <p className="text-lg font-extrabold text-white">{PLACE.name}</p>
+            <p>{PLACE.tagline}</p>
+            <p className="mt-2">{PLACE.hoursText}</p>
+          </div>
+          <nav aria-label="Footer pages" className="flex flex-wrap gap-x-5 gap-y-1">
+            {NAV.map(([label, slug]) => <a key={label} href={href(slug)} className="hover:underline">{label}</a>)}
+          </nav>
+          <p className="md:text-right">Website by <a className="font-bold text-taxi underline" href={whatsappUrl(DEVELOPER.phone, `I want a website like ${PLACE.name}.`)} target="_blank" rel="noreferrer">{DEVELOPER.name}</a></p>
         </div>
       </footer>
 
       <nav aria-label="Quick actions" className="fixed inset-x-0 bottom-0 flex gap-2 border-t border-line bg-white p-3 md:hidden">
         {PLACE.phone && <a className="btn flex-1" href={`tel:+91${PLACE.phone}`}><Phone size={18} aria-hidden />Call</a>}
         <a className="btn flex-1" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp</a>
-        <a className="btn btn-taxi flex-1" href="#book">Book a cab</a>
+        <a className="btn btn-taxi flex-1" href={page === "home" ? "#book" : href("#book")}>Book a cab</a>
       </nav>
     </>
   );
