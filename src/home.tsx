@@ -44,16 +44,16 @@ const icons = { hatch: Car, sedan: CarTaxiFront, suv: CarFront, van: Bus };
 const BEST_FOR: Record<string, string> = { hatch: "One or two people", sedan: "A small family", suv: "Family trips with luggage", van: "Groups and tours" };
 
 /** The four cars, each with a sample fare and a link that opens the booking form with that car chosen. */
-export function Fleet() {
+export function Fleet({ title = "Pick your car", showAll = true }: { title?: string; showAll?: boolean }) {
   const sample = PLACE.routes[0];
   return (
     <section className="wrap py-14">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="title" data-reveal>Pick your car</h2>
+          <h2 className="title" data-reveal>{title}</h2>
           <p className="mt-2 text-muted" data-reveal>Same clear rate per km, whichever car you choose.</p>
         </div>
-        <a className="btn" href={href("rides/")}>All routes and cars</a>
+        {showAll && <a className="btn" href={href("rides/")}>All routes and cars</a>}
       </div>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {PLACE.cars.map((c) => {

@@ -1,0 +1,24 @@
+/* Routes and cars page: planner controls, route cards and the fare table. */
+.planner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; }
+.planner-seg { position: relative; min-width: 15rem; }
+.planner-seg label span { pointer-events: none; }
+
+.rcard { display: grid; grid-template-rows: 1fr auto auto auto; gap: 0.9rem; border: 1px solid var(--color-line); border-radius: 1rem; background: #fff; padding: 1.4rem; }
+.rc-fare { flex: none; font-size: 1.5rem; line-height: 1.2; font-variant-numeric: tabular-nums; animation: fare-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.rc-bar { height: 0.5rem; overflow: hidden; border-radius: 999px; background: color-mix(in oklab, var(--color-navy) 12%, #fff); }
+.rc-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--color-navy), var(--color-taxi)); }
+.rc-meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.9rem; color: var(--color-muted); }
+.rc-meta span { display: inline-flex; align-items: center; gap: 0.35rem; }
+
+.fare-table { margin-top: 1.25rem; overflow-x: auto; border: 1px solid var(--color-line); border-radius: 1rem; background: #fff; }
+.fare-table:focus-visible { outline-offset: -3px; }
+.fare-table table { width: 100%; min-width: 42rem; border-collapse: collapse; text-align: left; }
+.fare-table th, .fare-table td { padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--color-line); white-space: nowrap; }
+.fare-table thead th { background: var(--color-navy); color: #fff; font-weight: 700; }
+.fare-table thead th span { display: block; font-size: 0.75rem; font-weight: 500; color: rgb(255 255 255 / 0.75); }
+.fare-table tbody th { font-weight: 800; }
+.fare-table tbody tr:last-child > * { border-bottom: 0; }
+.fare-table td { font-variant-numeric: tabular-nums; }
+.fare-table td[data-on] { background: color-mix(in oklab, var(--color-taxi) 30%, #fff); font-weight: 800; }
+.fare-table thead th[data-on] { background: var(--color-taxi); color: var(--color-ink); }
+.fare-table thead th[data-on] span { color: var(--color-ink); }

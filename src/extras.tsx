@@ -15,13 +15,17 @@ export const STATS = [
 
 const speed = 45; // km an hour on a normal day, used only for the time estimate
 
+/** Rough driving time, to the nearest 5 minutes, for example "2h 35m". */
+export function driveTime(km: number) {
+  const mins = Math.round(((km / speed) * 60) / 5) * 5;
+  const h = Math.floor(mins / 60);
+  return h ? `${h}h ${String(mins % 60).padStart(2, "0")}m` : `${mins}m`;
+}
+
 /** A route drawn on a curving line with a car that drives it. Longer trips drive slower. */
 export function TripMap() {
   const [name, setName] = useState(PLACE.routes[0].name);
   const route = PLACE.routes.find((r) => r.name === name) ?? PLACE.routes[0];
-  const hours = route.km / speed;
-  const h = Math.floor(hours);
-  const m = Math.round((hours - h) * 60 / 5) * 5;
   const secs = Math.min(9, Math.max(3.5, route.km / 22));
   const car = PLACE.cars[1];
   const path = "M 40 150 C 160 40, 260 220, 380 110 S 560 40, 640 110";
@@ -38,7 +42,7 @@ export function TripMap() {
             </div>
             <dl className="grid grid-cols-3 gap-3 text-center" aria-live="polite" aria-atomic="true">
               <div className="flex flex-col-reverse rounded-xl bg-navy p-3 text-white"><dt className="text-sm text-white/75">km</dt><dd className="text-2xl font-extrabold text-taxi">{route.km}</dd></div>
-              <div className="flex flex-col-reverse rounded-xl bg-navy p-3 text-white"><dt className="text-sm text-white/75">on the road</dt><dd className="text-2xl font-extrabold text-taxi">{h}h {String(m).padStart(2, "0")}m</dd></div>
+              <div className="flex flex-col-reverse rounded-xl bg-navy p-3 text-white"><dt className="text-sm text-white/75">on the road</dt><dd className="text-2xl font-extrabold text-taxi">{driveTime(route.km)}</dd></div>
               <div className="flex flex-col-reverse rounded-xl bg-navy p-3 text-white"><dt className="text-sm text-white/75">{car.name}</dt><dd className="text-2xl font-extrabold text-taxi">Rs {fare(route.km, car.perKm, false).toLocaleString("en-IN")}</dd></div>
             </dl>
             <a className="btn btn-taxi" href={href(`?route=${encodeURIComponent(route.name)}#book`)}>Book this trip</a>

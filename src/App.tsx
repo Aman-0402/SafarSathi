@@ -1,5 +1,5 @@
-import { Bus, Car, CarFront, CarTaxiFront, MapPin, MessageCircle, Phone, Users } from "lucide-react";
-import { fare, whatsappUrl } from "./logic.js";
+import { CarFront, MapPin, MessageCircle, Phone } from "lucide-react";
+import { whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
 import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
 import { Band, Faq, Gallery, Steps } from "./sections";
@@ -8,19 +8,12 @@ import { Marquee, Stats, useFlair } from "./flair";
 import { TripMap, STATS, WORDS } from "./extras";
 import { Hero } from "./hero";
 import { Fleet, TripKinds, FAQ_ITEMS } from "./home";
+import { RoutePlanner } from "./rides";
 
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question.`);
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
 const NAV = [["Home", ""], ["Routes and cars", "rides/"], ["About", "about/"], ["Gallery", "gallery/"], ["Contact", "contact/"]] as const;
 const current = { home: "", main: "rides/", about: "about/", gallery: "gallery/", contact: "contact/" }[page];
-const rupees = (n: number) => `Rs ${n.toLocaleString("en-IN")}`;
-
-const icons = { hatch: Car, sedan: CarTaxiFront, suv: CarFront, van: Bus };
-
-function Icon({ id }: { id: string }) {
-  const Shape = icons[id as keyof typeof icons] ?? Car;
-  return <Shape size={72} strokeWidth={1.2} className="bob text-taxi" aria-hidden />;
-}
 
 export default function App() {
   useFx();
@@ -73,33 +66,10 @@ export default function App() {
 
         {page === "main" && (
           <>
-            <Head title="Routes and cars" text="Popular trips with fares, and the cars we send." image="s3" />
-        <section className="wrap py-14">
-          <h2 className="title" data-reveal>Popular routes</h2>
-          <p className="mt-2 text-muted">One way fare in a sedan. Tap a route to get a booking form for it.</p>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {PLACE.routes.map((r) => (
-              <a key={r.name} data-reveal="zoom" href={href(`?route=${encodeURIComponent(r.name)}#book`)} className="flex min-h-20 cursor-pointer items-center justify-between gap-3 rounded-xl border border-line bg-white p-5 text-left hover:border-navy">
-                <span><strong className="block">Bokaro to {r.name}</strong><span className="text-sm text-muted">About {r.km} km</span></span>
-                <strong className="shrink-0 text-lg">{rupees(fare(r.km, PLACE.cars[1].perKm, false))}</strong>
-              </a>
-            ))}
-          </div>
-        </section>
-
-        <section className="wrap py-14">
-          <h2 className="title" data-reveal>Our cars</h2>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {PLACE.cars.map((c) => (
-              <article key={c.id} data-reveal data-tilt className="rounded-xl border border-line bg-white p-5">
-                <div className="ph -mx-5 -mt-5 mb-4 grid aspect-[16/9] place-items-center rounded-t-xl [--ph-a:var(--color-navy)] [--ph-b:oklch(42%_0.09_255)]"><Icon id={c.id} /></div>
-                <h3 className="mt-3 text-lg font-bold">{c.name}</h3>
-                <p className="flex items-center gap-2 text-sm text-muted"><Users size={16} aria-hidden />{c.seats} seats</p>
-                <p className="mt-2 font-semibold">Rs {c.perKm} per km</p>
-              </article>
-            ))}
-          </div>
-        </section>
+            <Head title="Routes and cars" text="Fares by route and car, worked out from distance before you book." image="s3" />
+            <RoutePlanner />
+            <Fleet title="Our cars" showAll={false} />
+            <Band image="s3" title="Place not on the list?"><a href={hello} target="_blank" rel="noreferrer">Ask for a fare<span className="sr-only"> (opens in a new tab)</span></a><a href={href("#book")}>Book a cab</a></Band>
           </>
         )}
 
