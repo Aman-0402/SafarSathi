@@ -103,3 +103,13 @@ main:focus { outline: none; }
   html:is(.no-intro, .intro-leaving) .site-head .btn-taxi { animation-delay: 0.4s; }
 }
 @keyframes head-drop { from { opacity: 0; transform: translateY(-0.9rem); } }
+
+/* Touch screens have no hover: give every tap an answer instead. */
+@media (hover: none) {
+  a, button { -webkit-tap-highlight-color: transparent; }
+  .fleet, .trips li, .rcard, .kinds li, .cway, .wall li, .reach-list a, .hchip, .chip, .opt, .btn { transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.2s ease; }
+  .fleet:active, .trips li:active, .rcard:active, .kinds li:active, a.cway:active, .wall li:active { transform: scale(0.97); box-shadow: 0 10px 24px -14px rgb(10 37 80 / 0.5); }
+  .reach-list a:active { transform: scale(0.97); background: rgb(255 255 255 / 0.2); }
+  .hchip:active, .chip:active, .opt:active { transform: scale(0.94); }
+  .quickbar .btn:active { transform: scale(0.94); }
+}
