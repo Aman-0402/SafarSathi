@@ -1,0 +1,24 @@
+/* Contact page: ways to reach us, the question form and the map card. */
+.cway { display: flex; align-items: center; gap: 1rem; border: 1px solid var(--color-line); border-radius: 1rem; background: #fff; padding: 1.1rem 1.25rem; }
+a.cway { transition: border-color 0.2s ease, transform 0.2s ease; }
+a.cway:hover { border-color: var(--color-navy); transform: translateY(-2px); }
+.cway strong { display: block; font-size: 1.1rem; font-weight: 800; }
+.cway span span { display: block; color: var(--color-muted); }
+.cway-icon { display: grid; flex: none; width: 3.25rem; height: 3.25rem; place-items: center; border-radius: 0.9rem; background: var(--color-navy); color: var(--color-taxi); }
+.cway-main { border-color: var(--color-taxi); background: color-mix(in oklab, var(--color-taxi) 22%, #fff); }
+.cway-main .cway-icon { background: var(--color-taxi); color: var(--color-ink); }
+
+.ask { box-shadow: 0 20px 50px -28px rgb(3 8 20 / 0.5); border: 1px solid var(--color-line); border-top: 5px solid var(--color-taxi); }
+.area { min-height: 7rem; padding-block: 0.6rem; resize: vertical; }
+
+.cmap { position: relative; overflow: hidden; border: 1px solid var(--color-line); border-radius: 1.25rem; background: #e9eff6; }
+.cmap > svg { display: block; width: 100%; height: 18rem; }
+.cmap figcaption { display: grid; gap: 0.35rem; justify-items: start; padding: 1.25rem; background: #fff; }
+.cmap figcaption span { color: var(--color-muted); }
+.cmap figcaption .btn { margin-top: 0.5rem; }
+@media (min-width: 48rem) {
+  .cmap > svg { height: 22rem; }
+  .cmap figcaption { position: absolute; left: 1.25rem; bottom: 1.25rem; max-width: 22rem; border-radius: 1rem; box-shadow: 0 16px 40px -16px rgb(3 8 20 / 0.5); }
+}
+.pin-ring { transform-box: fill-box; transform-origin: center; animation: pin-ring 2s ease-out infinite; }
+@keyframes pin-ring { from { opacity: 0.7; transform: scale(0.6); } to { opacity: 0; transform: scale(2.2); } }

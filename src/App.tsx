@@ -1,9 +1,10 @@
-import { CarFront, MapPin, MessageCircle, Phone } from "lucide-react";
+import { CarFront, MessageCircle, Phone } from "lucide-react";
 import { whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
 import { photo, PhotoStrip, useFx, Words } from "./fx";
 import { Band, Faq, Steps } from "./sections";
 import { PhotoWall } from "./gallery";
+import { ContactMain } from "./contact";
 import { href, page } from "./nav";
 import { Marquee, Stats, useFlair } from "./flair";
 import { TripMap, STATS, WORDS } from "./extras";
@@ -97,23 +98,9 @@ export default function App() {
 
         {page === "contact" && (
           <>
-            <Head title="Contact" text="Book by WhatsApp or find our office." image="s6" />
-            <section className="wrap grid gap-8 py-14 md:grid-cols-3">
-              <div data-reveal>
-                <h2 className="text-2xl font-extrabold">Hours</h2>
-                <p className="mt-2 text-lg">{PLACE.hoursText}</p>
-              </div>
-              <div data-reveal>
-                <h2 className="text-2xl font-extrabold">Office</h2>
-                <p className="mt-2 text-lg text-muted">{PLACE.address}</p>
-                <a className="btn mt-4" href={directions} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden />Open in Google Maps<span className="sr-only"> (opens in a new tab)</span></a>
-              </div>
-              <div data-reveal>
-                <h2 className="text-2xl font-extrabold">Ask us</h2>
-                <p className="mt-2 text-lg text-muted">Fares for places not on the list, tours or airport pickups.</p>
-                <a className="btn btn-taxi mt-4" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp<span className="sr-only"> (opens in a new tab)</span></a>
-              </div>
-            </section>
+            <Head title="Contact" text="Ask a question, book on WhatsApp or find our office." image="s6" />
+            <ContactMain hello={hello} directions={directions} />
+            <Faq items={FAQ_ITEMS} />
             <Band image="s2" title="Where to next?"><a href={href("#book")}>Book a cab</a></Band>
           </>
         )}

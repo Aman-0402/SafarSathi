@@ -49,6 +49,7 @@ To add a page: copy a `<slug>/index.html`, set `data-page`, add it to `input` in
 |---|---|
 | `src/site.ts` | Name, phone, address, hours, prices, "Website by" line. Start here to adapt it for a client. |
 | `src/home.tsx`, `src/home.css` | Home cards: `TripKinds`, `Fleet`, and the shared `FAQ_ITEMS`. |
+| `src/contact.tsx`, `src/contact.css` | Contact page: `ContactMain` (ways to reach us, question form, map card). |
 | `src/gallery.tsx`, `src/gallery.css` | Gallery page: `PhotoWall` with filters and viewer. Edit the `SHOTS` list when photos change. |
 | `src/about.tsx`, `src/about.css` | About page: `Story`, `Promises`, `Reach`. |
 | `src/rides.tsx`, `src/rides.css` | Routes and cars page: `RoutePlanner` (cards and fare table). |
@@ -56,7 +57,7 @@ To add a page: copy a `<slug>/index.html`, set `data-page`, add it to `input` in
 | `src/App.tsx` | All four pages (home, rides, about, contact) plus the shared header, footer and phone bar. `page` decides which one renders. |
 | `src/nav.ts` | `page` (read from `data-page` on the html element) and `href()` for links that work under the base path |
 | `index.html`, `rides/index.html`, `about/index.html`, `contact/index.html` | One real HTML file per page, each with its own title and `data-page`. All load the same script. |
-| `src/logic.js` | fare and booking message. Tested in `test/`. |
+| `src/logic.js` | fare, booking message and question message. Tested in `test/`. |
 | `src/fx.tsx` | Scroll reveal, card tilt, smooth scroll, headline words, photo strip, photo placeholder |
 | `src/fx.css` | Shared animations and reduced-motion switch-off |
 | `src/intro.css`, `public/intro.js`, markup at the top of `index.html` body | Welcome animation on Home, about 4.5 seconds: a side-view taxi (SVG) rolls in, headlights on, cruises through a Bokaro-style dusk (steel plant chimneys, cooling towers, street lamps), then pulls away. Layers sit at different CSS 3D depths and slide at different speeds (parallax), with a camera sway. Skip button and Escape. `intro.js` skips it for repeat visits (sessionStorage `ss-intro`) and reduced motion; pure CSS ends it, so it never sticks without scripts. The HTML block is generated, so edit carefully; do not name a class `.road` (the hero road uses it). |
@@ -78,6 +79,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-18: Contact page redone (`src/contact.tsx`, `src/contact.css`). Icon cards for WhatsApp, Call (only when a phone number is set), hours and office; an "Ask a question" form (name, topic, message) that opens WhatsApp with the text ready (`questionMessage()` in `src/logic.js`, tested); a drawn map card with a pulsing pin and a Get directions button (no embedded map, because the security policy allows only this site's own content); questions and a closing band. axe: 0 violations; 3 tests pass.
 - 2026-12-18: Gallery page redone (`src/gallery.tsx`, `src/gallery.css`; the old `Gallery` and its CSS were removed). Filter chips (all, highways, hills, forest lanes) with a live photo count, captions that slide up on hover and stay visible on touch screens, and a new viewer: arrows, swipe, Home and End keys, a thumbnail strip, caption and "3 of 7", next photo preloaded. Each photo now has a real description (what it shows) instead of empty alt text. Closing band added. axe: 0 violations. When photos are replaced, edit the `SHOTS` list.
 - 2026-12-18: About page redone (`src/about.tsx`, `src/about.css`). New order: story with two overlapping photos and a place badge, "What you can count on" cards, stats, a navy "Where we go from Bokaro" panel (each place opens the booking form with it chosen), common questions, and a closing band. All claims come from text the site already had; no team, years or customer numbers were invented. axe: 0 violations.
 - 2026-12-18: Home hero made compact so it fits one screen (checked 1280x720 and 1920x1080): smaller headline, tagline as eyebrow, hours moved into the trust list, and a tighter booking card (route and trip on one row, four car tiles in a row, a one-line fare box, name and pickup side by side). Section height is the window under the header (`.hero2` in `src/hero.css`).

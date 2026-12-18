@@ -17,3 +17,8 @@ export function bookingMessage(place, { route, car, round, total }, { name, pick
     `Estimated fare: Rs ${total}`,
   ].join("\n");
 }
+
+/** WhatsApp text for a question from the Contact page. */
+export function questionMessage(place, { name, topic, message }) {
+  return [`Question for ${place}`, `Name: ${name.trim()}`, `About: ${topic}`, "", message.trim()].join("\n");
+}
