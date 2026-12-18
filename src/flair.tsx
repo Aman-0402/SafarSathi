@@ -34,19 +34,20 @@ export function useFlair() {
     document.querySelectorAll<HTMLElement>(".hero-photo .btn, .band-actions a").forEach((b) => b.setAttribute("data-magnet", ""));
 
     let tx = 0, ty = 0, x = 0, y = 0, raf = 0, magnet: HTMLElement | null = null;
+    // The loop runs only while the glow still has distance to catch up, so an idle page uses no CPU.
     const loop = () => {
       x += (tx - x) * 0.16;
       y += (ty - y) * 0.16;
       glow.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
-      raf = requestAnimationFrame(loop);
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(loop) : 0;
     };
-    raf = requestAnimationFrame(loop);
 
     const move = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       tx = e.clientX;
       ty = e.clientY;
       glow.style.opacity = "1";
+      if (!raf) raf = requestAnimationFrame(loop);
       const card = (e.target as Element).closest<HTMLElement>("[data-tilt]");
       if (card) {
         const r = card.getBoundingClientRect();
@@ -98,7 +99,9 @@ export function CountUp({ to, prefix = "", suffix = "" }: { to: number; prefix?:
     seen.observe(el.current);
     return () => seen.disconnect();
   }, [to]);
-  return <span ref={el} className="tabular-nums">{prefix}{n.toLocaleString("en-IN")}{suffix}</span>;
+  const text = (v: number) => `${prefix}${v.toLocaleString("en-IN")}${suffix}`;
+  // Screen readers get the final number at once, not the counting.
+  return <span ref={el} className="tabular-nums"><span className="sr-only">{text(to)}</span><span aria-hidden>{text(n)}</span></span>;
 }
 
 /** Row of big numbers that come from the site's own data. */
@@ -107,8 +110,8 @@ export function Stats({ items }: { items: { label: string; to: number; prefix?: 
     <dl className="wrap statrow">
       {items.map((s) => (
         <div key={s.label} data-reveal>
-          <dd><CountUp to={s.to} prefix={s.prefix} suffix={s.suffix} /></dd>
           <dt>{s.label}</dt>
+          <dd><CountUp to={s.to} prefix={s.prefix} suffix={s.suffix} /></dd>
         </div>
       ))}
     </dl>

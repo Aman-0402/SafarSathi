@@ -54,7 +54,7 @@ export default function App() {
 
   return (
     <>
-
+      <a href="#main" className="skip">Skip to content</a>
       <header className="sticky top-0 z-20 bg-navy/95 text-white backdrop-blur">
         <div className="wrap flex items-center justify-between gap-3 py-3">
           <a href={href("")} className="flex items-center gap-2 text-xl font-extrabold"><CarFront className="text-taxi" aria-hidden />{PLACE.name}</a>
@@ -68,7 +68,7 @@ export default function App() {
         </nav>
       </header>
 
-      <main>
+      <main id="main" tabIndex={-1}>
         {page === "home" && (
           <>
             <div className="bg-navy text-white">
@@ -82,7 +82,7 @@ export default function App() {
             <p className="mt-4 text-sm text-white/75">{PLACE.hoursText}</p>
           </div>
 
-          <form id="book" onSubmit={book} className="grid scroll-mt-20 gap-4 rounded-2xl bg-white p-5 text-ink shadow-xl sm:p-6">
+          <form id="book" aria-label="Book a cab" onSubmit={book} className="grid scroll-mt-20 gap-4 rounded-2xl bg-white p-5 text-ink shadow-xl sm:p-6">
             <label className="label">Going to
               <select className="field" value={routeName} onChange={(e) => setRoute(e.target.value)}>
                 {PLACE.routes.map((r) => <option key={r.name} value={r.name}>{r.name} ({r.km} km)</option>)}
@@ -100,7 +100,7 @@ export default function App() {
                 </select>
               </label>
             </div>
-            <p className="rounded-lg bg-navy px-4 py-3 text-white" aria-live="polite">
+            <p className="rounded-lg bg-navy px-4 py-3 text-white" aria-live="polite" aria-atomic="true">
               <span className="block text-sm text-white/75">Estimated fare</span>
               <strong className="text-3xl text-taxi">{rupees(total)}</strong>
               <span className="block text-sm text-white/75">{route.km * (round ? 2 : 1)} km at Rs {car.perKm} per km. Tolls and parking extra.</span>
@@ -111,7 +111,7 @@ export default function App() {
               <label className="label">Date<input className="field" name="date" type="date" required min={today} defaultValue={today} /></label>
               <label className="label">Time<input className="field" name="time" type="time" required defaultValue="06:00" /></label>
             </div>
-            <button className="btn btn-taxi" type="submit"><MessageCircle size={18} aria-hidden />Book on WhatsApp</button>
+            <button className="btn btn-taxi" type="submit"><MessageCircle size={18} aria-hidden />Book on WhatsApp<span className="sr-only"> (opens in a new tab)</span></button>
           </form>
           </div>
         </section>
@@ -193,12 +193,12 @@ export default function App() {
               <div data-reveal>
                 <h2 className="text-2xl font-extrabold">Office</h2>
                 <p className="mt-2 text-lg text-muted">{PLACE.address}</p>
-                <a className="btn mt-4" href={directions} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden />Open in Google Maps</a>
+                <a className="btn mt-4" href={directions} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden />Open in Google Maps<span className="sr-only"> (opens in a new tab)</span></a>
               </div>
               <div data-reveal>
                 <h2 className="text-2xl font-extrabold">Ask us</h2>
                 <p className="mt-2 text-lg text-muted">Fares for places not on the list, tours or airport pickups.</p>
-                <a className="btn btn-taxi mt-4" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp</a>
+                <a className="btn btn-taxi mt-4" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp<span className="sr-only"> (opens in a new tab)</span></a>
               </div>
             </section>
             <Band image="s2" title="Where to next?"><a href={href("#book")}>Book a cab</a></Band>
@@ -216,13 +216,13 @@ export default function App() {
           <nav aria-label="Footer pages" className="flex flex-wrap gap-x-5 gap-y-1">
             {NAV.map(([label, slug]) => <a key={label} href={href(slug)} className="hover:underline">{label}</a>)}
           </nav>
-          <p className="md:text-right">Website by <a className="font-bold text-taxi underline" href={whatsappUrl(DEVELOPER.phone, `I want a website like ${PLACE.name}.`)} target="_blank" rel="noreferrer">{DEVELOPER.name}</a></p>
+          <p className="md:text-right">Website by <a className="font-bold text-taxi underline" href={whatsappUrl(DEVELOPER.phone, `I want a website like ${PLACE.name}.`)} target="_blank" rel="noreferrer">{DEVELOPER.name}<span className="sr-only"> (opens in a new tab)</span></a></p>
         </div>
       </footer>
 
       <nav aria-label="Quick actions" className="fixed inset-x-0 bottom-0 flex gap-2 border-t border-line bg-white p-3 md:hidden">
         {PLACE.phone && <a className="btn flex-1" href={`tel:+91${PLACE.phone}`}><Phone size={18} aria-hidden />Call</a>}
-        <a className="btn flex-1" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp</a>
+        <a className="btn flex-1" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp<span className="sr-only"> (opens in a new tab)</span></a>
         <a className="btn btn-taxi flex-1" href={page === "home" ? "#book" : href("#book")}>Book a cab</a>
       </nav>
     </>

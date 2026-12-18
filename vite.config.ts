@@ -17,10 +17,28 @@ const csp: Plugin = {
   }],
 };
 
+// Preload the main font file, and each page's hero photo, so neither waits for the script to run.
+const heroes: Record<string, string> = { home: "hero", main: "s3", about: "s4", gallery: "s6", contact: "s6" };
+const preload: Plugin = {
+  name: "preload",
+  apply: "build",
+  transformIndexHtml: {
+    order: "post",
+    handler(html, ctx) {
+      const tags: { tag: string; injectTo: "head"; attrs: Record<string, string | boolean> }[] = [];
+      const font = Object.keys(ctx.bundle ?? {}).find((f) => /sora-latin-wght-normal.*\.woff2$/.test(f));
+      if (font) tags.push({ tag: "link", injectTo: "head", attrs: { rel: "preload", as: "font", type: "font/woff2", href: `/SafarSathi/${font}`, crossorigin: "" } });
+      const hero = heroes[/data-page="(\w+)"/.exec(html)?.[1] ?? "home"];
+      if (hero) tags.push({ tag: "link", injectTo: "head", attrs: { rel: "preload", as: "image", type: "image/webp", href: `/SafarSathi/photos/${hero}.webp`, fetchpriority: "high" } });
+      return tags;
+    },
+  },
+};
+
 export default defineConfig(({ command }) => ({
   // GitHub Pages serves the site under /SafarSathi/.
   base: command === "build" ? "/SafarSathi/" : "/",
-  plugins: [react(), tailwindcss(), csp],
+  plugins: [react(), tailwindcss(), csp, preload],
   // One HTML file per page. All of them load the same script, which picks the page from data-page.
   build: {
     rollupOptions: {

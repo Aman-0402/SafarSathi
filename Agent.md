@@ -31,6 +31,7 @@ Separate HTML files, built by Vite (`build.rollupOptions.input` in `vite.config.
 | `/` | Home | Hero with 3D object, photo strip, highlights, steps, closing band |
 | `/rides/` | Main | Popular routes and cars |
 | `/about/` | About | Story, photo, FAQ |
+| `/gallery/` | Gallery | Photo wall with a lightbox |
 | `/contact/` | Contact | Hours, address, map link, WhatsApp |
 
 To add a page: copy a `<slug>/index.html`, set `data-page`, add it to `input` in `vite.config.ts`, add it to `NAV` and `App`.
@@ -53,21 +54,30 @@ To add a page: copy a `<slug>/index.html`, set `data-page`, add it to `input` in
 | `src/logic.js` | fare and booking message. Tested in `test/`. |
 | `src/fx.tsx` | Scroll reveal, card tilt, smooth scroll, headline words, photo strip, photo placeholder |
 | `src/fx.css` | Shared animations and reduced-motion switch-off |
+| `src/intro.css`, `public/intro.js`, markup at the top of `index.html` body | Welcome animation on Home: a 3D taxi (plain CSS 3D) on a moving road, about 4 seconds, Skip button and Escape. `intro.js` skips it for repeat visits (sessionStorage `ss-intro`) and reduced motion. Pure CSS ends it, so it never sticks without scripts. |
+| `scripts/budget.mjs` | Speed budget (`npm run budget`, run in CI after build): JS 90 KB gzip, CSS 20 KB gzip, largest photo 250 KB |
 | `src/sections.tsx` | How-it-works steps, questions and closing band |
 | `src/index.css` | Theme colours, fonts, buttons |
 | `public/photos/` | hero, s1, s2, s3, s4, s5, s6 (webp) |
 | `PHOTOS.md` | Source and licence of every photo |
-| `vite.config.ts` | Base path `/SafarSathi/` and the Content Security Policy added at build |
+| `vite.config.ts` | Base path `/SafarSathi/`, the Content Security Policy, and preloads for the main font and each page's hero photo, added at build |
 | `.github/workflows/pages.yml` | Test, type check, build and deploy on every push |
 
 ## Commands
 
-`npm run dev` (port 5186), `npm test`, `npm run check`, `npm run build`.
+`npm run dev` (port 5186), `npm test`, `npm run check`, `npm run build`, `npm run budget`.
+
+`vite preview` serves at `/`, but the build uses `/SafarSathi/`, so assets 404 there. To test a build, serve `dist` under `/SafarSathi/` with any static server.
 
 If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run rerun <run id>`.
 
 ## Progress
 
+- 2026-12-18: accessibility and speed pass, plus a welcome animation.
+  - Intro: 3D taxi on a moving road with the name and a progress bar (see file map).
+  - Accessibility: skip link, `main` target, `dt` before `dd` in stat lists (looked the same with `column-reverse`), live regions for the fare and trip numbers, screen readers get final count-up numbers, "opens in a new tab" hints, form name, scroll padding under the sticky header and phone bar. axe-core (WCAG 2.2 AA plus best practice) reports 0 violations on all five pages.
+  - Fixed a bug: two `drive` keyframes clashed, so the car on "Your trip, mapped" never moved (now `car-drive`).
+  - Speed: Lenis loads after first paint, hero photo 357 KB to 218 KB and preloaded per page with the font, photo sizes set on gallery images (no jumping), cursor glow loop stops when idle, budget script in CI.
 - 2026-12-18: added README.md (what the site is, live link, pages).
 - First version of the taxi demo: features above, tests, GitHub Pages deploy.
 - Added a Content Security Policy to the built page.
@@ -90,4 +100,5 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 - Real business name, phone number, address and prices from the client (`src/site.ts`).
 - The owner's own photos in place of the stock ones.
-- Accessibility audit, speed budget and uptime monitoring have not been done.
+- Uptime monitoring (needs an outside service).
+- Re-run an axe scan after any layout change; contrast over photos is only partly checked by tools.

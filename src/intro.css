@@ -1,0 +1,66 @@
+/* Welcome animation on Home: a 3D taxi driving along a road (plain CSS 3D, no library). Plays once per visit, about 4 seconds.
+   public/intro.js adds html.no-intro for repeat visits, reduced motion, Skip and Escape. Without scripts it still ends by itself. */
+.intro { --u: clamp(10px, 1.9vw, 24px); --body: oklch(84% 0.17 85); --glass: oklch(38% 0.07 250); position: fixed; inset: 0; z-index: 100; overflow: clip; color: #fff;
+  background: linear-gradient(oklch(20% 0.07 258), oklch(30% 0.09 255) 62%, oklch(24% 0.06 255) 62%);
+  animation: intro-out 0.75s cubic-bezier(0.7, 0, 0.2, 1) 3.7s forwards; }
+html.no-intro .intro { display: none; }
+@media (prefers-reduced-motion: reduce) { .intro { display: none; } }
+@keyframes intro-out { to { transform: translateY(-100%); visibility: hidden; } }
+
+.intro-sun { position: absolute; left: 50%; top: 62%; width: calc(26 * var(--u)); aspect-ratio: 1; translate: -50% -78%; border-radius: 50%;
+  background: radial-gradient(circle, var(--body) 0 45%, color-mix(in oklab, var(--body) 25%, transparent) 62%, transparent 72%); animation: sun-rise 3.6s ease-out both; }
+@keyframes sun-rise { from { translate: -50% -30%; opacity: 0; } }
+
+.intro-stage { position: absolute; inset: 0; perspective: calc(70 * var(--u)); perspective-origin: 50% 28%; }
+.world { position: absolute; left: 50%; top: 55%; transform-style: preserve-3d; animation: cam 3.9s cubic-bezier(0.25, 0.7, 0.2, 1) both; }
+@keyframes cam { from { transform: rotateX(-4deg) rotateY(-95deg) translateZ(calc(-34 * var(--u))); } to { transform: rotateX(-13deg) rotateY(-33deg) translateZ(calc(2 * var(--u))); } }
+
+.ground { position: absolute; left: 0; top: 0; width: calc(150 * var(--u)); height: calc(46 * var(--u)); transform: translate(-50%, -50%) rotateX(90deg);
+  background:
+    linear-gradient(90deg, #fff 50%, transparent 50%) 0 50% / calc(7 * var(--u)) calc(0.45 * var(--u)) repeat-x,
+    linear-gradient(var(--body), var(--body)) 0 14% / 100% calc(0.35 * var(--u)) no-repeat,
+    linear-gradient(var(--body), var(--body)) 0 86% / 100% calc(0.35 * var(--u)) no-repeat,
+    oklch(22% 0.04 255);
+  mask-image: radial-gradient(closest-side, #000 50%, transparent);
+  animation: road 0.55s linear infinite; }
+@keyframes road { to { background-position: calc(-7 * var(--u)) 50%, 0 14%, 0 86%, 0 0; } }
+
+.cab { transform-style: preserve-3d; animation: bounce 0.28s ease-in-out infinite alternate; }
+@keyframes bounce { to { transform: translateY(calc(-0.14 * var(--u))); } }
+
+/* A box: --w --h --d size and --x --y --z centre, in units. Faces: side (+z, -z), nose (+x), tail (-x), top. */
+.bx { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform: translate3d(calc(var(--x) * var(--u)), calc(var(--y) * var(--u)), calc(var(--z, 0) * var(--u))); }
+.bx > i { position: absolute; left: 0; top: 0; background: var(--c, var(--body)); }
+.bx .sz, .bx .sb { width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
+.bx .nx, .bx .tx { width: calc(var(--d) * var(--u)); height: calc(var(--h) * var(--u)); }
+.bx .tp { width: calc(var(--w) * var(--u)); height: calc(var(--d) * var(--u)); }
+.bx .sz { transform: translate(-50%, -50%) translateZ(calc(var(--d) * var(--u) / 2)); }
+.bx .sb { transform: translate(-50%, -50%) rotateY(180deg) translateZ(calc(var(--d) * var(--u) / 2)); filter: brightness(0.8); }
+.bx .nx { transform: translate(-50%, -50%) rotateY(90deg) translateZ(calc(var(--w) * var(--u) / 2)); filter: brightness(0.9); }
+.bx .tx { transform: translate(-50%, -50%) rotateY(-90deg) translateZ(calc(var(--w) * var(--u) / 2)); filter: brightness(0.75); }
+.bx .tp { transform: translate(-50%, -50%) rotateX(90deg) translateZ(calc(var(--h) * var(--u) / 2)); filter: brightness(1.12); }
+.body { --w: 12; --h: 3; --d: 5.4; --x: 0; --y: -2.7; }
+.cabin { --w: 6.2; --h: 2.4; --d: 4.8; --x: -0.9; --y: -5.4; }
+.cabin .sz, .cabin .sb, .cabin .nx, .cabin .tx { --c: var(--glass); }
+.sign { --w: 2.2; --h: 0.8; --d: 1.2; --x: -0.9; --y: -7; --c: #fff; }
+.lamp { --w: 0.3; --h: 0.7; --d: 1; --x: 6; --y: -3; --c: #fff9d6; }
+.lamp.a { --z: 1.7; } .lamp.b { --z: -1.7; }
+.stripe { --w: 12.02; --h: 0.55; --d: 5.42; --x: 0; --y: -2.6; --c: oklch(24% 0.06 255); }
+
+.wh { position: absolute; left: 0; top: 0; width: calc(2.2 * var(--u)); height: calc(2.2 * var(--u)); transform: translate3d(calc(var(--x) * var(--u)), calc(-1.1 * var(--u)), calc(var(--z) * var(--u))); }
+.wh::before { content: ""; position: absolute; inset: 0; translate: -50% -50%; border-radius: 50%; animation: spin 0.4s linear infinite;
+  background: conic-gradient(#10151e 0 12.5%, #566377 0 25%, #10151e 0 37.5%, #566377 0 50%, #10151e 0 62.5%, #566377 0 75%, #10151e 0 87.5%, #566377 0); }
+.wh::after { content: ""; position: absolute; left: 0; top: 0; width: 38%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: #d7dde6; }
+@keyframes spin { to { rotate: 1turn; } }
+.wh.f1 { --x: 3.9; --z: 2.8; } .wh.f2 { --x: 3.9; --z: -2.8; } .wh.r1 { --x: -3.9; --z: 2.8; } .wh.r2 { --x: -3.9; --z: -2.8; }
+
+.intro-text { position: absolute; inset: auto 0 7% 0; display: grid; justify-items: center; gap: 0.6rem; padding-inline: 1rem; text-align: center; animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 1.1s both; }
+.intro-text strong { font-size: clamp(2.5rem, 8vw, 5.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+.intro-text strong span { color: var(--body); }
+.intro-text p { font-weight: 600; color: rgb(255 255 255 / 0.8); }
+@keyframes rise { from { opacity: 0; transform: translateY(1.2rem); } }
+.intro-bar { width: min(16rem, 60vw); height: 4px; margin-top: 0.4rem; overflow: hidden; border-radius: 2px; background: rgb(255 255 255 / 0.2); }
+.intro-bar::after { content: ""; display: block; height: 100%; background: var(--body); transform-origin: left; animation: fill 3.6s linear both; }
+@keyframes fill { from { transform: scaleX(0); } }
+.intro-skip { position: absolute; right: 1rem; top: 1rem; min-height: 2.75rem; min-width: 2.75rem; cursor: pointer; border: 2px solid rgb(255 255 255 / 0.6); border-radius: 0.6rem; padding: 0 1rem; font-weight: 700; color: #fff; background: rgb(255 255 255 / 0.08); }
+.intro-skip:hover { background: rgb(255 255 255 / 0.2); }

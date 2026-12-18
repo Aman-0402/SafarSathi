@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "vite build",
     "check": "tsc --noEmit",
-    "test": "node --test"
+    "test": "node --test",
+    "budget": "node scripts/budget.mjs"
   },
   "dependencies": {
     "@fontsource-variable/sora": "^5.2.0",

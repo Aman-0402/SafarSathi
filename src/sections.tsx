@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight, Plus, X } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
-import { photo } from "./fx";
+import { photo, SIZE } from "./fx";
 
 /** Three numbered steps joined by a line that fills as the section scrolls into view. */
 export function Steps({ title, steps }: { title: string; steps: [string, string][] }) {
@@ -61,7 +61,7 @@ export function Gallery({ names }: { names: string[] }) {
         {names.map((n, i) => (
           <li key={n} data-reveal>
             <button type="button" aria-label={`Open photo ${i + 1} of ${names.length}`} onClick={() => { setAt(i); box.current?.showModal(); }}>
-              <img src={photo(n)} alt="" loading="lazy" decoding="async" />
+              <img src={photo(n)} alt="" width={SIZE[n]?.[0]} height={SIZE[n]?.[1]} loading="lazy" decoding="async" />
             </button>
           </li>
         ))}

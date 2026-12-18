@@ -36,10 +36,10 @@ export function TripMap() {
             <div className="chips" role="group" aria-label="Destination">
               {PLACE.routes.map((r) => <button key={r.name} type="button" className="chip" aria-pressed={r.name === name} onClick={() => setName(r.name)}>{r.name}</button>)}
             </div>
-            <dl className="grid grid-cols-3 gap-3 text-center">
-              <div className="rounded-xl bg-navy p-3 text-white"><dd className="text-2xl font-extrabold text-taxi">{route.km}</dd><dt className="text-sm text-white/75">km</dt></div>
-              <div className="rounded-xl bg-navy p-3 text-white"><dd className="text-2xl font-extrabold text-taxi">{h}h {String(m).padStart(2, "0")}m</dd><dt className="text-sm text-white/75">on the road</dt></div>
-              <div className="rounded-xl bg-navy p-3 text-white"><dd className="text-2xl font-extrabold text-taxi">Rs {fare(route.km, car.perKm, false).toLocaleString("en-IN")}</dd><dt className="text-sm text-white/75">{car.name}</dt></div>
+            <dl className="grid grid-cols-3 gap-3 text-center" aria-live="polite" aria-atomic="true">
+              <div className="flex flex-col-reverse rounded-xl bg-navy p-3 text-white"><dt className="text-sm text-white/75">km</dt><dd className="text-2xl font-extrabold text-taxi">{route.km}</dd></div>
+              <div className="flex flex-col-reverse rounded-xl bg-navy p-3 text-white"><dt className="text-sm text-white/75">on the road</dt><dd className="text-2xl font-extrabold text-taxi">{h}h {String(m).padStart(2, "0")}m</dd></div>
+              <div className="flex flex-col-reverse rounded-xl bg-navy p-3 text-white"><dt className="text-sm text-white/75">{car.name}</dt><dd className="text-2xl font-extrabold text-taxi">Rs {fare(route.km, car.perKm, false).toLocaleString("en-IN")}</dd></div>
             </dl>
             <a className="btn btn-taxi" href={href(`?route=${encodeURIComponent(route.name)}#book`)}>Book this trip</a>
           </div>

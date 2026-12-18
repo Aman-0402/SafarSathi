@@ -1,7 +1,9 @@
-import Lenis from "lenis";
 import { useEffect, useState } from "react";
 
 /** Public files sit under the site's base path on GitHub Pages. */
+/** Natural size of each photo, so images reserve their space and the page does not jump while they load. */
+export const SIZE: Record<string, [number, number]> = { hero: [1600, 1067], s1: [640, 853], s2: [640, 427], s3: [640, 853], s4: [640, 427], s5: [640, 465], s6: [640, 480] };
+
 export const photo = (name: string) => `${import.meta.env.BASE_URL}photos/${name}.webp`;
 
 /**
@@ -12,7 +14,10 @@ export function useFx() {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // Smooth wheel scrolling (github.com/darkroomengineering/lenis, MIT). Touch scrolling stays native.
-    const lenis = new Lenis({ autoRaf: true, anchors: true });
+    // Loaded after the page is up, so it never delays the first paint.
+    let lenis: { destroy(): void } | undefined;
+    let gone = false;
+    import("lenis").then(({ default: Lenis }) => { if (!gone) lenis = new Lenis({ autoRaf: true, anchors: true }); });
     const seen = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -49,7 +54,8 @@ export function useFx() {
     addEventListener("pointermove", move, { passive: true });
 
     return () => {
-      lenis.destroy();
+      gone = true;
+      lenis?.destroy();
       seen.disconnect();
       added.disconnect();
       removeEventListener("pointermove", move);

@@ -8,8 +8,32 @@
     <meta name="description" content="Sample taxi and tour website with fare estimate and cab booking on WhatsApp." />
     <title>SafarSathi | Sample taxi website</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%230b2a4a'/><text x='12' y='17' font-size='14' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23ffc414'>S</text></svg>" />
+    <script src="%BASE_URL%intro.js"></script>
   </head>
   <body>
+    <div class="intro" role="status" aria-label="Loading SafarSathi">
+      <div class="intro-sun" aria-hidden="true"></div>
+      <div class="intro-stage" aria-hidden="true">
+        <div class="world">
+          <div class="ground"></div>
+          <div class="cab">
+            <div class="bx body"><i class="sz"></i><i class="sb"></i><i class="nx"></i><i class="tx"></i><i class="tp"></i></div>
+            <div class="bx stripe"><i class="sz"></i><i class="sb"></i><i class="nx"></i><i class="tx"></i><i class="tp"></i></div>
+            <div class="bx cabin"><i class="sz"></i><i class="sb"></i><i class="nx"></i><i class="tx"></i><i class="tp"></i></div>
+            <div class="bx sign"><i class="sz"></i><i class="sb"></i><i class="nx"></i><i class="tx"></i><i class="tp"></i></div>
+            <div class="bx lamp a"><i class="sz"></i><i class="sb"></i><i class="nx"></i><i class="tx"></i><i class="tp"></i></div>
+            <div class="bx lamp b"><i class="sz"></i><i class="sb"></i><i class="nx"></i><i class="tx"></i><i class="tp"></i></div>
+            <div class="wh f1"></div><div class="wh f2"></div><div class="wh r1"></div><div class="wh r2"></div>
+          </div>
+        </div>
+      </div>
+      <div class="intro-text">
+        <strong>Safar<span>Sathi</span></strong>
+        <p>Know the fare before you go.</p>
+        <div class="intro-bar" aria-hidden="true"></div>
+      </div>
+      <button type="button" class="intro-skip">Skip</button>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
