@@ -1,0 +1,60 @@
+import { useState } from "react";
+import { CarFront } from "lucide-react";
+import { fare } from "./logic.js";
+import { PLACE } from "./site";
+import { href } from "./nav";
+
+export const WORDS = ["Safar", "Sathi", "Highway", "Sunrise", "Airport", "Yatra"];
+
+export const STATS = [
+  { label: "Popular routes", to: PLACE.routes.length },
+  { label: "Cars to choose from", to: PLACE.cars.length },
+  { label: "Furthest trip (km)", to: Math.max(...PLACE.routes.map((r) => r.km)) },
+  { label: "Booking hours a day", to: 24 },
+];
+
+const speed = 45; // km an hour on a normal day, used only for the time estimate
+
+/** A route drawn on a curving line with a car that drives it. Longer trips drive slower. */
+export function TripMap() {
+  const [name, setName] = useState(PLACE.routes[0].name);
+  const route = PLACE.routes.find((r) => r.name === name) ?? PLACE.routes[0];
+  const hours = route.km / speed;
+  const h = Math.floor(hours);
+  const m = Math.round((hours - h) * 60 / 5) * 5;
+  const secs = Math.min(9, Math.max(3.5, route.km / 22));
+  const car = PLACE.cars[1];
+  const path = "M 40 150 C 160 40, 260 220, 380 110 S 560 40, 640 110";
+
+  return (
+    <section className="wrap py-14">
+      <div className="lab" data-reveal>
+        <h2>Your trip, mapped</h2>
+        <div className="lab-grid">
+          <div className="grid gap-4">
+            <p className="font-bold">Where to from Bokaro?</p>
+            <div className="chips" role="group" aria-label="Destination">
+              {PLACE.routes.map((r) => <button key={r.name} type="button" className="chip" aria-pressed={r.name === name} onClick={() => setName(r.name)}>{r.name}</button>)}
+            </div>
+            <dl className="grid grid-cols-3 gap-3 text-center">
+              <div className="rounded-xl bg-navy p-3 text-white"><dd className="text-2xl font-extrabold text-taxi">{route.km}</dd><dt className="text-sm text-white/75">km</dt></div>
+              <div className="rounded-xl bg-navy p-3 text-white"><dd className="text-2xl font-extrabold text-taxi">{h}h {String(m).padStart(2, "0")}m</dd><dt className="text-sm text-white/75">on the road</dt></div>
+              <div className="rounded-xl bg-navy p-3 text-white"><dd className="text-2xl font-extrabold text-taxi">Rs {fare(route.km, car.perKm, false).toLocaleString("en-IN")}</dd><dt className="text-sm text-white/75">{car.name}</dt></div>
+            </dl>
+            <a className="btn btn-taxi" href={href(`?route=${encodeURIComponent(route.name)}#book`)}>Book this trip</a>
+          </div>
+          <div key={name} className="relative rounded-2xl bg-navy p-3 text-white" aria-hidden>
+            <svg viewBox="0 0 680 260" className="w-full">
+              <path d={path} fill="none" stroke="rgb(255 255 255 / .18)" strokeWidth="6" strokeLinecap="round" />
+              <path d={path} fill="none" stroke="var(--color-taxi)" strokeWidth="6" strokeLinecap="round" strokeDasharray="12 14" className="route-draw" style={{ animationDuration: `${secs}s` }} />
+              <circle cx="40" cy="150" r="10" fill="#fff" /><circle cx="640" cy="110" r="10" fill="var(--color-taxi)" />
+              <text x="40" y="182" fill="#fff" fontSize="18" fontWeight="700" textAnchor="middle">Bokaro</text>
+              <text x="640" y="142" fill="#fff" fontSize="18" fontWeight="700" textAnchor="end">{route.name}</text>
+            </svg>
+            <span className="route-car" style={{ animationDuration: `${secs}s`, offsetPath: `path("${path}")` }}><CarFront size={30} /></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

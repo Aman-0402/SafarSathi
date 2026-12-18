@@ -5,6 +5,8 @@ import { DEVELOPER, PLACE } from "./site";
 import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
 import { Band, Faq, Gallery, Steps } from "./sections";
 import { href, page } from "./nav";
+import { Marquee, Stats, useFlair } from "./flair";
+import { TripMap, STATS, WORDS } from "./extras";
 
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question.`);
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
@@ -23,6 +25,7 @@ function Icon({ id }: { id: string }) {
 
 export default function App() {
   useFx();
+  useFlair();
   const [routeName, setRoute] = useState(initialRoute);
   const [carId, setCar] = useState("sedan");
   const [round, setRound] = useState(false);
@@ -116,6 +119,10 @@ export default function App() {
             </div>
 
       <div className="py-4"><PhotoStrip names={["s1", "s2", "s3", "s4", "s5", "s6"]} /></div>
+
+        <Stats items={STATS} />
+        <TripMap />
+        <Marquee words={WORDS} />
 
         <Steps title="How a ride works" steps={[["Check the fare","Choose the place, car and trip type."],["Send the booking","Add pickup, date and time and send on WhatsApp."],["Ride","The operator confirms and the driver picks you up."]]} />
             <Band image="s2" title="Where to next?"><a href="#book">Book a cab</a></Band>
