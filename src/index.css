@@ -23,7 +23,7 @@ body { background: var(--color-page); color: var(--color-ink); }
 
 /* The dashed road under the hero moves towards the left. */
 @keyframes drive { to { background-position: -4rem 0; } }
-.road { height: 0.4rem; background: repeating-linear-gradient(90deg, var(--color-taxi) 0 2rem, transparent 2rem 4rem); animation: drive 1s linear infinite; }
+.road { height: 0.4rem; background: linear-gradient(90deg, var(--color-taxi) 50%, transparent 50%) 0 0 / 4rem 100%; animation: drive 1s linear infinite; }
 
 @keyframes bob { 50% { transform: translateX(0.6rem); } }
 .bob { animation: bob 2.4s ease-in-out infinite; }
@@ -41,8 +41,8 @@ body { background: var(--color-page); color: var(--color-ink); }
 section[id] { scroll-margin-top: 4.5rem; }
 
 .navlink { position: relative; padding: 0.25rem 0; }
-.navlink::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: currentColor; scale: 0 1; transition: scale 0.25s ease; }
-.navlink:hover::after, .navlink[aria-current="page"]::after { scale: 1 1; }
+.navlink::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: currentColor; clip-path: inset(0 100% 0 0); transition: clip-path 0.25s cubic-bezier(0.23, 1, 0.32, 1); }
+.navlink:hover::after, .navlink[aria-current="page"]::after { clip-path: inset(0); }
 
 /* tap-size: links in the header, footer and text need a finger-sized target on phones. */
 @media (max-width: 47.99rem) {
