@@ -68,3 +68,8 @@ main:focus { outline: none; }
 @media (max-width: 47.99rem) {
   header nav[aria-label="Pages (phone)"] { mask-image: linear-gradient(90deg, #000 90%, transparent); scrollbar-width: none; }
 }
+
+/* Phone: fit all five page links in the header row at 390px (it still scrolls on narrower screens). */
+@media (max-width: 47.99rem) {
+  header nav[aria-label="Pages (phone)"] { gap: 0.9rem; font-size: 0.8rem; }
+}

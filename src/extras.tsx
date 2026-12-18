@@ -40,22 +40,22 @@ export function TripMap() {
             <div className="chips" role="group" aria-label="Destination">
               {PLACE.routes.map((r) => <button key={r.name} type="button" className="chip" aria-pressed={r.name === name} onClick={() => setName(r.name)}>{r.name}</button>)}
             </div>
-            <dl className="grid grid-cols-3 gap-3 text-center" aria-live="polite" aria-atomic="true">
-              <div className="flex flex-col-reverse rounded-xl bg-navy p-3 text-white"><dt className="text-sm text-white/75">km</dt><dd className="text-2xl font-extrabold text-taxi">{route.km}</dd></div>
-              <div className="flex flex-col-reverse rounded-xl bg-navy p-3 text-white"><dt className="text-sm text-white/75">on the road</dt><dd className="text-2xl font-extrabold text-taxi">{driveTime(route.km)}</dd></div>
-              <div className="flex flex-col-reverse rounded-xl bg-navy p-3 text-white"><dt className="text-sm text-white/75">{car.name}</dt><dd className="text-2xl font-extrabold text-taxi">Rs {fare(route.km, car.perKm, false).toLocaleString("en-IN")}</dd></div>
+            <dl className="grid grid-cols-3 gap-2 text-center sm:gap-3" aria-live="polite" aria-atomic="true">
+              <div className="flex flex-col-reverse rounded-xl bg-navy p-2 text-white sm:p-3"><dt className="text-sm text-white/75">km</dt><dd className="whitespace-nowrap text-lg font-extrabold text-taxi sm:text-2xl">{route.km}</dd></div>
+              <div className="flex flex-col-reverse rounded-xl bg-navy p-2 text-white sm:p-3"><dt className="text-sm text-white/75">on the road</dt><dd className="whitespace-nowrap text-lg font-extrabold text-taxi sm:text-2xl">{driveTime(route.km)}</dd></div>
+              <div className="flex flex-col-reverse rounded-xl bg-navy p-2 text-white sm:p-3"><dt className="text-sm text-white/75">{car.name}</dt><dd className="whitespace-nowrap text-lg font-extrabold text-taxi sm:text-2xl">Rs {fare(route.km, car.perKm, false).toLocaleString("en-IN")}</dd></div>
             </dl>
             <a className="btn btn-taxi" href={href(`?route=${encodeURIComponent(route.name)}#book`)}>Book this trip</a>
           </div>
-          <div key={name} className="relative rounded-2xl bg-navy p-3 text-white" aria-hidden>
+          <div key={name} className="rounded-2xl bg-navy p-3 text-white" aria-hidden>
             <svg viewBox="0 0 680 260" className="w-full">
               <path d={path} fill="none" stroke="rgb(255 255 255 / .18)" strokeWidth="6" strokeLinecap="round" />
               <path d={path} fill="none" stroke="var(--color-taxi)" strokeWidth="6" strokeLinecap="round" strokeDasharray="12 14" className="route-draw" style={{ animationDuration: `${secs}s` }} />
               <circle cx="40" cy="150" r="10" fill="#fff" /><circle cx="640" cy="110" r="10" fill="var(--color-taxi)" />
               <text x="40" y="206" fill="#fff" fontSize="18" fontWeight="700" textAnchor="middle">Bokaro</text>
               <text x="640" y="142" fill="#fff" fontSize="18" fontWeight="700" textAnchor="end">{route.name}</text>
+              <g className="route-car-svg" style={{ animationDuration: `${secs}s`, offsetPath: `path("${path}")` }}><CarFront x={-15} y={-15} width={30} height={30} /></g>
             </svg>
-            <span className="route-car" style={{ animationDuration: `${secs}s`, offsetPath: `path("${path}")` }}><CarFront size={30} /></span>
           </div>
         </div>
       </div>

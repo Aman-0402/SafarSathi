@@ -56,7 +56,7 @@ export function Fleet({ title = "Pick your car", showAll = true }: { title?: str
         </div>
         {showAll && <a className="btn" href={href("rides/")}>All routes and cars</a>}
       </div>
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="fleet-row" role="region" aria-label="Cars, swipe sideways on a phone" tabIndex={0}>
         {PLACE.cars.map((c) => {
           const Icon = icons[c.id as keyof typeof icons] ?? Car;
           return (

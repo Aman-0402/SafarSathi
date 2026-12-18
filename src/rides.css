@@ -22,3 +22,14 @@
 .fare-table td[data-on] { background: color-mix(in oklab, var(--color-taxi) 30%, #fff); font-weight: 800; }
 .fare-table thead th[data-on] { background: var(--color-taxi); color: var(--color-ink); }
 .fare-table thead th[data-on] span { color: var(--color-ink); }
+
+/* Phone layout: car chips scroll in one row, and the route column of the table stays visible while the fares scroll. */
+@media (max-width: 39.99rem) {
+  .planner .chips { flex-wrap: nowrap; margin-inline: -1rem; padding: 0.25rem 1rem; overflow-x: auto; scrollbar-width: none; }
+  .planner .chips::-webkit-scrollbar { display: none; }
+  .planner .chip { flex: none; }
+  .planner-seg { width: 100%; }
+  .rcard { padding: 1.1rem; }
+  .fare-table tbody th, .fare-table thead th:first-child { position: sticky; left: 0; z-index: 1; background: #fff; box-shadow: 1px 0 0 var(--color-line); }
+  .fare-table thead th:first-child { background: var(--color-navy); }
+}

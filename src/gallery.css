@@ -34,3 +34,12 @@
 .lb-next { right: 0.5rem; top: 50%; translate: 0 -50%; }
 .lb-close { right: 0.5rem; top: -3.5rem; }
 @media (max-width: 40rem) { .lb-close { top: -3.25rem; } .lb-thumbs { justify-content: flex-start; } }
+
+/* Phone layout: two columns instead of one long column, with smaller captions. */
+@media (max-width: 39.99rem) {
+  .wall { columns: 2; column-gap: 0.6rem; }
+  .wall li { margin-bottom: 0.6rem; }
+  .wall button { border-radius: 0.75rem; }
+  .wall-cap { padding: 2rem 0.6rem 0.5rem; font-size: 0.72rem; line-height: 1.25; }
+  .wall-icon { display: none; }
+}

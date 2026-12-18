@@ -14,3 +14,21 @@
 .fleet-sample { border-radius: 0.6rem; background: color-mix(in oklab, var(--color-taxi) 25%, #fff); padding: 0.5rem 0.75rem; font-size: 0.9rem; }
 .band-actions a + a { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.75); }
 .band-actions a + a:hover { background: rgb(255 255 255 / 0.15); }
+
+/* Phone layout: cards become compact rows, and the four cars become a swipeable row instead of a long stack. */
+.fleet-row { display: grid; gap: 1rem; margin-top: 2rem; }
+@media (min-width: 40rem) { .fleet-row { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64rem) { .fleet-row { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 39.99rem) {
+  .fleet-row { display: flex; gap: 0.75rem; margin-inline: -1rem; padding: 0.25rem 1rem 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; scrollbar-width: none; }
+  .fleet-row::-webkit-scrollbar { display: none; }
+  .fleet-row .fleet { flex: 0 0 78%; scroll-snap-align: start; }
+  .fleet-row .fleet-top { aspect-ratio: 2 / 1; }
+  .fleet-row .fleet-top svg { width: 4.25rem; height: 4.25rem; }
+
+  .kinds { grid-template-columns: 1fr; gap: 0.6rem; margin-top: 1.25rem; }
+  .kinds li { display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; align-items: center; padding: 0.9rem 1rem; }
+  .kinds .kind-icon { grid-row: span 2; width: 2.75rem; height: 2.75rem; }
+  .kinds h3 { margin-top: 0; font-size: 1.05rem; }
+  .kinds p { margin-top: 0.1rem; font-size: 0.9rem; }
+}
