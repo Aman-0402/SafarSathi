@@ -2,14 +2,14 @@ import { CarFront, MessageCircle, Phone } from "lucide-react";
 import { whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
 import { photo, PhotoStrip, useFx, Words } from "./fx";
-import { Band, Faq, Steps } from "./sections";
+import { Band, Faq } from "./sections";
 import { PhotoWall } from "./gallery";
 import { ContactMain } from "./contact";
 import { href, page } from "./nav";
 import { Marquee, Stats, useFlair } from "./flair";
 import { TripMap, STATS, WORDS } from "./extras";
 import { Hero } from "./hero";
-import { Fleet, TripKinds, FAQ_ITEMS } from "./home";
+import { Fleet, RideJourney, TripKinds, FAQ_ITEMS } from "./home";
 import { RoutePlanner } from "./rides";
 import { Promises, Reach, Story } from "./about";
 
@@ -35,7 +35,7 @@ export default function App() {
   return (
     <>
       <a href="#main" className="skip">Skip to content</a>
-      <header className="sticky top-0 z-20 bg-navy/95 text-white backdrop-blur">
+      <header className="site-head sticky top-0 z-20 bg-navy/95 text-white backdrop-blur">
         <div className="wrap flex items-center justify-between gap-3 py-3">
           <a href={href("")} className="flex items-center gap-2 text-xl font-extrabold"><CarFront className="text-taxi" aria-hidden />{PLACE.name}</a>
           <nav aria-label="Pages" className="hidden gap-6 text-sm font-semibold md:flex">
@@ -61,7 +61,7 @@ export default function App() {
         <Fleet />
         <Marquee words={WORDS} />
 
-        <Steps title="How a ride works" steps={[["Check the fare","Choose the place, car and trip type."],["Send the booking","Add pickup, date and time and send on WhatsApp."],["Ride","The operator confirms and the driver picks you up."]]} />
+        <RideJourney title="How a ride works" steps={[["Check the fare","Choose the place, car and trip type."],["Send the booking","Add pickup, date and time and send on WhatsApp."],["Ride","The operator confirms and the driver picks you up."]]} />
             <Faq items={FAQ_ITEMS} />
             <Band image="s2" title="Ready for your ride?"><a href="#book">Book a cab</a><a href={hello} target="_blank" rel="noreferrer">Ask on WhatsApp<span className="sr-only"> (opens in a new tab)</span></a></Band>
           </>

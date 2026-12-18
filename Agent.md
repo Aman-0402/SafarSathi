@@ -48,7 +48,8 @@ To add a page: copy a `<slug>/index.html`, set `data-page`, add it to `input` in
 | File | What it holds |
 |---|---|
 | `src/site.ts` | Name, phone, address, hours, prices, "Website by" line. Start here to adapt it for a client. |
-| `src/home.tsx`, `src/home.css` | Home cards: `TripKinds`, `Fleet`, and the shared `FAQ_ITEMS`. |
+| `src/home.tsx`, `src/home.css` | Home cards: `TripKinds`, `Fleet`, `RideJourney` (pinned ride), and the shared `FAQ_ITEMS`. |
+| `src/scroll.css`, `src/minitaxi.tsx` | Scroll-driven motion (CSS only, progressive) and the small SVG taxi it uses. SVG ids must be unique per use. |
 | `src/contact.tsx`, `src/contact.css` | Contact page: `ContactMain` (ways to reach us, question form, map card). |
 | `src/gallery.tsx`, `src/gallery.css` | Gallery page: `PhotoWall` with filters and viewer. Edit the `SHOTS` list when photos change. |
 | `src/about.tsx`, `src/about.css` | About page: `Story`, `Promises`, `Reach`. |
@@ -79,6 +80,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-19: scroll motion added, all in CSS (`src/scroll.css`, `src/minitaxi.tsx`, `RideJourney` in `src/home.tsx`). It runs only where `animation-timeline` is supported and the visitor has not asked for reduced motion; other browsers (Firefox for now) keep the plain page. Effects: header shadow, hero photo parallax and text lift, a taxi that drives across the hero road with wheels turning, the photo strip and word band sliding with scroll, icons popping in, cars sliding in, distance bars growing, About photos floating, title underlines drawing, and a pinned "How a ride works" where a taxi drives a road and lights each step (large screens only; phones get the plain cards). Step text stays fully readable (an earlier faded version failed the contrast check). Lighthouse after the earlier fixes: mobile home 97, other pages 100; accessibility 100 on every page.
 - 2026-12-19: Lighthouse on the live site (mobile / desktop): home performance 96 / 100, accessibility 97 / 100, best practices 100; SEO 63 only because of the deliberate `noindex`. Fixes from it: a phone-sized hero photo (`hero-m.webp`, 85 KB instead of 218 KB; preloaded by screen size), the word band text drawn from CSS so it is not flagged for contrast, and sizes on the closing band photo. Not fixable on GitHub Pages: cache lifetime is fixed at 10 minutes.
 - 2026-12-18: Contact page redone (`src/contact.tsx`, `src/contact.css`). Icon cards for WhatsApp, Call (only when a phone number is set), hours and office; an "Ask a question" form (name, topic, message) that opens WhatsApp with the text ready (`questionMessage()` in `src/logic.js`, tested); a drawn map card with a pulsing pin and a Get directions button (no embedded map, because the security policy allows only this site's own content); questions and a closing band. axe: 0 violations; 3 tests pass.
 - 2026-12-18: Gallery page redone (`src/gallery.tsx`, `src/gallery.css`; the old `Gallery` and its CSS were removed). Filter chips (all, highways, hills, forest lanes) with a live photo count, captions that slide up on hover and stay visible on touch screens, and a new viewer: arrows, swipe, Home and End keys, a thumbnail strip, caption and "3 of 7", next photo preloaded. Each photo now has a real description (what it shows) instead of empty alt text. Closing band added. axe: 0 violations. When photos are replaced, edit the `SHOTS` list.

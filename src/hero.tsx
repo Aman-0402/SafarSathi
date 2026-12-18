@@ -3,6 +3,7 @@ import { BadgeCheck, Bus, Car, CarFront, CarTaxiFront, Clock, MapPin, MessageCir
 import { bookingMessage, fare, whatsappUrl } from "./logic.js";
 import { PLACE } from "./site";
 import { photo, Words } from "./fx";
+import { MiniTaxi } from "./minitaxi";
 
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question.`);
 const rupees = (n: number) => `Rs ${n.toLocaleString("en-IN")}`;
@@ -42,8 +43,8 @@ export function Hero() {
           <source media="(max-width: 47.99rem)" srcSet={photo("hero-m")} />
           <img src={photo("hero")} alt="" width={1600} height={1067} fetchPriority="high" />
         </picture>
-        <div className="wrap grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
-          <div>
+        <div className="wrap relative z-[1] grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+          <div className="hero-copy">
             <p className="eyebrow"><span className="live-dot" aria-hidden />{PLACE.tagline}</p>
             <h1 className="hero-title"><Words text="Know the fare" /> <span className="text-taxi"><Words text="before you go." from={3} /></span></h1>
             <p className="mt-4 max-w-lg text-lg text-white/80">Choose where you are going and which car. See the estimate, then send the booking on WhatsApp.</p>
@@ -125,6 +126,7 @@ export function Hero() {
             <button className="btn btn-taxi" type="submit"><MessageCircle size={18} aria-hidden />Book on WhatsApp<span className="sr-only"> (opens in a new tab)</span></button>
           </form>
         </div>
+        <div className="road-lane" aria-hidden><span className="lane-taxi"><MiniTaxi id="lane" /></span></div>
       </section>
       <div className="road" aria-hidden />
     </div>

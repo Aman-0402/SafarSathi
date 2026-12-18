@@ -2,6 +2,7 @@ import { Bus, Car, CarFront, CarTaxiFront, Heart, Mountain, Plane, Route, TrainF
 import { fare } from "./logic.js";
 import { PLACE } from "./site";
 import { href } from "./nav";
+import { MiniTaxi } from "./minitaxi";
 
 const rupees = (n: number) => `Rs ${n.toLocaleString("en-IN")}`;
 
@@ -74,6 +75,36 @@ export function Fleet({ title = "Pick your car", showAll = true }: { title?: str
             </article>
           );
         })}
+      </div>
+    </section>
+  );
+}
+
+/**
+ * "How a ride works". Where the browser supports scroll-driven animation (and the screen is big enough), the section pins to the
+ * screen and a taxi drives along the road, lighting each step as it arrives. Everywhere else it is a plain row of three cards.
+ */
+export function RideJourney({ title, steps }: { title: string; steps: [string, string][] }) {
+  return (
+    <section className="journey">
+      <div className="journey-pin wrap">
+        <div>
+          <h2 className="title" data-reveal>{title}</h2>
+          <p className="journey-hint">Keep scrolling. The taxi shows each step.</p>
+        </div>
+        <div className="journey-road" aria-hidden>
+          <i className="jr-line" /><i className="jr-fill" />
+          <span className="jr-taxi"><MiniTaxi id="journey" /></span>
+        </div>
+        <ol className="steps">
+          {steps.map(([head, text], i) => (
+            <li key={head}>
+              <span className="step-no">{i + 1}</span>
+              <h3>{head}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

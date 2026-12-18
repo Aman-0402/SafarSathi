@@ -1,0 +1,82 @@
+/*
+ * Scroll-driven motion, in CSS only (no scroll listeners).
+ * It switches on only where the browser supports animation-timeline (Chrome, Edge, Safari 26+) and the visitor has not asked
+ * for reduced motion. Elsewhere the page stays as it was and the normal reveals still work.
+ * These use the separate translate, scale and rotate properties, so they never fight the reveal transitions that use transform.
+ */
+.mini-taxi { display: block; width: 100%; height: auto; overflow: visible; }
+.mt-wheel { transform-box: fill-box; transform-origin: center; }
+.road-lane, .journey-road, .journey-hint { display: none; }
+
+/* Title underline that draws itself when the heading appears. Needs only the reveal script. */
+.fx .title::after { content: ""; display: block; width: 0; height: 4px; margin-top: 0.6rem; border-radius: 2px; background: var(--color-taxi); transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s; }
+.fx .title.in::after, .fx .in .title::after { width: 3.5rem; }
+.band .title::after { margin-inline: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+
+    /* Header gets a soft shadow once the page moves. */
+    .site-head { animation: head-shadow linear both; animation-timeline: scroll(root); animation-range: 0 140px; }
+    @keyframes head-shadow { to { box-shadow: 0 12px 30px -14px rgb(3 8 20 / 0.7); } }
+
+    /* Hero photo drifts slower than the page; the text lifts away as the hero leaves. */
+    .hero-photo > img, .hero-photo > picture > img { animation: ken 18s ease-in-out infinite alternate, hero-par linear both; animation-timeline: auto, view(); animation-range: normal, exit; }
+    @keyframes hero-par { to { translate: 0 14%; } }
+    .hero-copy { animation: copy-out linear both; animation-timeline: view(); animation-range: exit 5% exit 65%; }
+    @keyframes copy-out { to { opacity: 0.15; translate: 0 -2.5rem; } }
+
+    /* A taxi drives across the road under the hero as you scroll, wheels turning. */
+    .road-lane { position: absolute; inset: auto 0 0 0; z-index: 0; display: block; height: 3rem; overflow: clip; container-type: inline-size; pointer-events: none; }
+    .lane-taxi { position: absolute; left: 0; bottom: -0.35rem; width: 7rem; translate: -9rem 0; animation: lane-run linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+    @keyframes lane-run { to { translate: calc(100cqw + 2rem) 0; } }
+    .lane-taxi .mt-wheel { animation: roll linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+    @keyframes roll { to { rotate: 1080deg; } }
+
+    /* Photo strip and word band slide sideways as you scroll, on top of their own slow drift. */
+    .strip-track { animation: strip 45s linear infinite, strip-shift linear both; animation-timeline: auto, view(); animation-range: normal, cover; }
+    @keyframes strip-shift { from { translate: 0 0; } to { translate: -18% 0; } }
+    .marquee-track { animation: marq 38s linear infinite, marq-shift linear both; animation-timeline: auto, view(); animation-range: normal, cover; }
+    .marquee-track.rev { animation-direction: reverse, normal; animation-name: marq, marq-shift-rev; }
+    @keyframes marq-shift { from { translate: 0 0; } to { translate: -22% 0; } }
+    @keyframes marq-shift-rev { from { translate: -22% 0; } to { translate: 0 0; } }
+
+    /* Cards: icons pop in, the car slides in, distance bars grow, About photos float at different speeds. */
+    .kind-icon { animation: icon-pop linear both; animation-timeline: view(); animation-range: entry 10% entry 90%; }
+    @keyframes icon-pop { from { scale: 0.5; rotate: -25deg; opacity: 0; } }
+    .fleet-top svg { animation: bob 2.4s ease-in-out infinite, car-enter linear both; animation-timeline: auto, view(); animation-range: normal, entry 0% entry 90%; }
+    @keyframes car-enter { from { translate: -70% 0; opacity: 0; rotate: -4deg; } }
+    .rc-bar i { transform-origin: left; animation: bar-grow linear both; animation-timeline: view(); animation-range: entry 20% entry 100%; }
+    @keyframes bar-grow { from { scale: 0 1; } }
+    .story-small { animation: float-a linear both; animation-timeline: view(); }
+    .story-main { animation: float-b linear both; animation-timeline: view(); }
+    @keyframes float-a { from { translate: 0 3.5rem; } to { translate: 0 -2.5rem; } }
+    @keyframes float-b { from { translate: 0 -1rem; } to { translate: 0 1rem; } }
+
+    /* Pinned ride: the section stays on screen while a taxi drives the road and lights each step. Large screens only. */
+    @media (min-width: 48rem) and (min-height: 36rem) {
+      .journey { height: 320svh; view-timeline: --journey block; }
+      .journey-pin { position: sticky; top: 4.5rem; display: grid; height: calc(100svh - 4.5rem); align-content: center; gap: 2.5rem; padding-block: 1rem; }
+      .journey-hint { display: block; margin-top: 0.5rem; color: var(--color-muted); }
+      .journey-road { position: relative; display: block; height: 6.5rem; container-type: inline-size; }
+      .jr-line, .jr-fill { position: absolute; left: 0; right: 0; bottom: 0.7rem; height: 6px; border-radius: 3px; }
+      .jr-line { background: color-mix(in oklab, var(--color-navy) 16%, transparent); }
+      .jr-fill { background: var(--color-taxi); transform-origin: left; animation: jr-fill linear both; animation-timeline: --journey; animation-range: cover 24% cover 76%; }
+      @keyframes jr-fill { from { scale: 0 1; } }
+      .jr-taxi { position: absolute; left: 0; bottom: 0; width: 9rem; animation: jr-drive linear both; animation-timeline: --journey; animation-range: cover 24% cover 76%; }
+      @keyframes jr-drive { to { translate: calc(100cqw - 9rem) 0; } }
+      .jr-taxi .mt-wheel { animation: roll-long linear both; animation-timeline: --journey; animation-range: cover 24% cover 76%; }
+      @keyframes roll-long { to { rotate: 2160deg; } }
+
+      .journey .steps { margin-top: 0; }
+      /* Text always stays fully readable. Only the badge, top edge and lift change as the taxi arrives. */
+      .journey .steps li { animation: step-on linear both; animation-timeline: --journey; }
+      .journey .steps li .step-no { animation: no-on linear both; animation-timeline: --journey; }
+      @keyframes step-on { from { translate: 0 1.1rem; scale: 0.97; border-top-color: #d3dae5; box-shadow: none; } to { translate: 0 0; scale: 1; border-top-color: var(--color-taxi); box-shadow: 0 18px 36px -22px rgb(3 8 20 / 0.45); } }
+      @keyframes no-on { from { background: #d3dae5; color: #3b4859; } to { background: var(--color-taxi); color: var(--color-ink); } }
+      .journey .steps li:nth-child(1), .journey .steps li:nth-child(1) .step-no { animation-range: cover 24% cover 33%; }
+      .journey .steps li:nth-child(2), .journey .steps li:nth-child(2) .step-no { animation-range: cover 42% cover 50%; }
+      .journey .steps li:nth-child(3), .journey .steps li:nth-child(3) .step-no { animation-range: cover 60% cover 67%; }
+    }
+  }
+}
