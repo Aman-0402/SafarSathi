@@ -49,6 +49,7 @@ To add a page: copy a `<slug>/index.html`, set `data-page`, add it to `input` in
 |---|---|
 | `src/site.ts` | Name, phone, address, hours, prices, "Website by" line. Start here to adapt it for a client. |
 | `src/home.tsx`, `src/home.css` | Home cards: `TripKinds`, `Fleet`, and the shared `FAQ_ITEMS`. |
+| `src/about.tsx`, `src/about.css` | About page: `Story`, `Promises`, `Reach`. |
 | `src/rides.tsx`, `src/rides.css` | Routes and cars page: `RoutePlanner` (cards and fare table). |
 | `src/hero.tsx` | Home hero and booking card (state for route, car, trip). |
 | `src/App.tsx` | All four pages (home, rides, about, contact) plus the shared header, footer and phone bar. `page` decides which one renders. |
@@ -76,6 +77,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-18: About page redone (`src/about.tsx`, `src/about.css`). New order: story with two overlapping photos and a place badge, "What you can count on" cards, stats, a navy "Where we go from Bokaro" panel (each place opens the booking form with it chosen), common questions, and a closing band. All claims come from text the site already had; no team, years or customer numbers were invented. axe: 0 violations.
 - 2026-12-18: Home hero made compact so it fits one screen (checked 1280x720 and 1920x1080): smaller headline, tagline as eyebrow, hours moved into the trust list, and a tighter booking card (route and trip on one row, four car tiles in a row, a one-line fare box, name and pickup side by side). Section height is the window under the header (`.hero2` in `src/hero.css`).
 - 2026-12-18: Routes and cars page redone (`src/rides.tsx`, `src/rides.css`). A car picker and one way / round trip switch drive every route card (nearest first, distance bar, drive time, fare) and a fare table of every route by every car with the chosen car highlighted. Cars section reuses `Fleet`; closing band asks about places not on the list. Book links pass `?route=&car=&trip=round`, which the hero reads. Added `driveTime()` in `src/extras.tsx`. axe: 0 violations; no sideways scroll at 320, 390 or 768.
 - 2026-12-18: Home sections below the hero redone. New order: photo strip, stats (rate, routes, cars, hours), "Trips we do" cards, "Your trip, mapped", "Pick your car" cards (sample fare to the first route, link opens the form with that car through `?car=`), word band, how it works, common questions, closing band with a WhatsApp button. Code in `src/home.tsx` and `src/home.css`; the questions are shared with About (`FAQ_ITEMS`). Fixed the second word-band row, which was invisible, and the car covering the "Bokaro" label on the map. axe: 0 violations.

@@ -1,7 +1,7 @@
 import { CarFront, MapPin, MessageCircle, Phone } from "lucide-react";
 import { whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
-import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
+import { photo, PhotoStrip, useFx, Words } from "./fx";
 import { Band, Faq, Gallery, Steps } from "./sections";
 import { href, page } from "./nav";
 import { Marquee, Stats, useFlair } from "./flair";
@@ -9,6 +9,7 @@ import { TripMap, STATS, WORDS } from "./extras";
 import { Hero } from "./hero";
 import { Fleet, TripKinds, FAQ_ITEMS } from "./home";
 import { RoutePlanner } from "./rides";
+import { Promises, Reach, Story } from "./about";
 
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question.`);
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
@@ -76,14 +77,12 @@ export default function App() {
         {page === "about" && (
           <>
             <Head title="About us" text="Local drivers, clear fares, no surprises." image="s4" />
-            <section className="wrap grid items-center gap-10 py-14 lg:grid-cols-2">
-              <div data-reveal>
-                <h2 className="title">Drivers who know the road</h2>
-                <p className="mt-4 text-lg text-muted">SafarSathi runs clean cars with drivers who know the roads in and around Bokaro. Fares are worked out from distance before you book, so there are no surprises at the end of the trip. Airport drops, station pickups, weddings and weekend trips are all part of a normal day for us.</p>
-              </div>
-              <Pic name="s5" alt="" className="zoom aspect-[4/3] rounded-2xl" />
-            </section>
-        <Faq items={FAQ_ITEMS} />
+            <Story />
+            <Promises />
+            <Stats items={STATS} />
+            <Reach whatsapp={hello} />
+            <Faq items={FAQ_ITEMS} />
+            <Band image="s4" title="Talk to us"><a href={href("#book")}>Book a cab</a><a href={href("contact/")}>Contact</a></Band>
           </>
         )}
 

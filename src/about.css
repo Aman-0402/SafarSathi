@@ -1,0 +1,14 @@
+/* About page: overlapping photos, and the "where we go" panel. */
+.story-photos { position: relative; padding-bottom: 2.5rem; }
+.story-main { margin-left: 16%; aspect-ratio: 4 / 3; border-radius: 1.25rem; }
+.story-small { position: absolute; left: 0; bottom: 0; width: 36%; aspect-ratio: 3 / 4; border-radius: 1rem; border: 6px solid var(--color-page); box-shadow: 0 20px 40px -18px rgb(3 8 20 / 0.5); }
+.story-badge { position: absolute; right: 0.75rem; top: 0.75rem; display: inline-flex; align-items: center; gap: 0.4rem; border-radius: 999px; background: var(--color-navy); padding: 0.45rem 0.9rem; font-size: 0.85rem; font-weight: 700; color: #fff; }
+.story-badge svg { color: var(--color-taxi); }
+
+.reach { display: grid; gap: 2rem; border-radius: 1.5rem; background: radial-gradient(circle at 85% 0%, oklch(40% 0.1 255), var(--color-navy) 60%); padding: clamp(1.5rem, 4vw, 3rem); color: #fff; }
+@media (min-width: 56rem) { .reach { grid-template-columns: 1fr 1.2fr; align-items: center; } }
+.reach-list { display: grid; gap: 0.6rem; }
+@media (min-width: 40rem) { .reach-list { grid-template-columns: 1fr 1fr; } }
+.reach-list a { display: flex; min-height: 3.25rem; align-items: center; justify-content: space-between; gap: 1rem; border: 1.5px solid rgb(255 255 255 / 0.25); border-radius: 0.9rem; background: rgb(255 255 255 / 0.07); padding: 0 1.1rem; transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease; }
+.reach-list a:hover { background: rgb(255 255 255 / 0.16); border-color: var(--color-taxi); transform: translateY(-2px); }
+.reach-list span { font-size: 0.9rem; color: var(--color-taxi); font-weight: 700; }
