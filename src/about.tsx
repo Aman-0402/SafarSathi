@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { BadgeCheck, Clock, MapPin, Receipt } from "lucide-react";
 import { PLACE } from "./site";
 import { Pic } from "./fx";
@@ -7,7 +8,7 @@ import { href } from "./nav";
 export function Story() {
   return (
     <section className="wrap grid items-center gap-12 py-14 lg:grid-cols-[1fr_1.05fr]">
-      <div data-reveal>
+      <div data-reveal className="story-text">
         <p className="font-bold text-navy">Our story</p>
         <h2 className="title mt-2">Drivers who know the road</h2>
         <p className="mt-4 text-lg text-muted">
@@ -59,6 +60,7 @@ export function Promises() {
 /** Where the cars go: each place opens the booking form with it chosen. */
 export function Reach({ whatsapp }: { whatsapp: string }) {
   const routes = [...PLACE.routes].sort((a, b) => a.km - b.km);
+  const farthest = routes[routes.length - 1].km;
   return (
     <section className="wrap py-14">
       <div className="reach" data-reveal>
@@ -69,7 +71,7 @@ export function Reach({ whatsapp }: { whatsapp: string }) {
         </div>
         <ul className="reach-list">
           {routes.map((r) => (
-            <li key={r.name}>
+            <li key={r.name} style={{ "--w": `${Math.round((r.km / farthest) * 100)}%` } as CSSProperties}>
               <a href={href(`?route=${encodeURIComponent(r.name)}#book`)}><strong>{r.name}</strong><span>{r.km} km</span></a>
             </li>
           ))}

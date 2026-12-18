@@ -3,6 +3,7 @@ import { fare } from "./logic.js";
 import { PLACE } from "./site";
 import { href } from "./nav";
 import { MiniTaxi } from "./minitaxi";
+import { TRIP_ART } from "./tripart";
 
 const rupees = (n: number) => `Rs ${n.toLocaleString("en-IN")}`;
 
@@ -15,25 +16,27 @@ export const FAQ_ITEMS: [string, string][] = [
 ];
 
 const KINDS = [
-  [Plane, "Airport drops", `${PLACE.routes[0].name}, with the fare shown first.`],
-  [TrainFront, "Station pickups", `${PLACE.routes[1].name} and other stations.`],
-  [Heart, "Weddings", "Cars for the family and the guests."],
-  [Mountain, "Weekend trips", `${PLACE.routes[2].name}, ${PLACE.routes[3].name} and other short breaks.`],
-  [Route, "Outstation", `${PLACE.routes[4].name} and beyond, one way or round trip.`],
+  [TRIP_ART.Airport, Plane, "Airport drops", `${PLACE.routes[0].name}, with the fare shown first.`],
+  [TRIP_ART.Station, TrainFront, "Station pickups", `${PLACE.routes[1].name} and other stations.`],
+  [TRIP_ART.Wedding, Heart, "Weddings", "Cars for the family and the guests."],
+  [TRIP_ART.Weekend, Mountain, "Weekend trips", `${PLACE.routes[2].name}, ${PLACE.routes[3].name} and other short breaks.`],
+  [TRIP_ART.Outstation, Route, "Outstation", `${PLACE.routes[4].name} and beyond, one way or round trip.`],
 ] as const;
 
-/** What the operator does, as cards. */
+/** What the operator does, as picture cards. */
 export function TripKinds() {
   return (
     <section className="wrap py-14">
       <h2 className="title" data-reveal>Trips we do</h2>
       <p className="mt-2 text-muted" data-reveal>From a quick airport drop to a weekend away.</p>
-      <ul className="kinds">
-        {KINDS.map(([Icon, title, text]) => (
+      <ul className="trips">
+        {KINDS.map(([Art, Icon, title, text]) => (
           <li key={title} data-reveal data-tilt>
-            <span className="kind-icon"><Icon size={26} aria-hidden /></span>
-            <h3>{title}</h3>
-            <p>{text}</p>
+            <div className="trip-art"><Art /><span className="trip-badge"><Icon size={18} aria-hidden /></span></div>
+            <div className="trip-body">
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
           </li>
         ))}
       </ul>
