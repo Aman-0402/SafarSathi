@@ -1,19 +1,17 @@
-import { useState, type FormEvent } from "react";
 import { Bus, Car, CarFront, CarTaxiFront, MapPin, MessageCircle, Phone, Users } from "lucide-react";
-import { bookingMessage, fare, whatsappUrl } from "./logic.js";
+import { fare, whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
 import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
 import { Band, Faq, Gallery, Steps } from "./sections";
 import { href, page } from "./nav";
 import { Marquee, Stats, useFlair } from "./flair";
 import { TripMap, STATS, WORDS } from "./extras";
+import { Hero } from "./hero";
 
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question.`);
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
 const NAV = [["Home", ""], ["Routes and cars", "rides/"], ["About", "about/"], ["Gallery", "gallery/"], ["Contact", "contact/"]] as const;
 const current = { home: "", main: "rides/", about: "about/", gallery: "gallery/", contact: "contact/" }[page];
-// A route link from the Rides page opens Home with that route already chosen.
-const initialRoute = PLACE.routes.find((r) => r.name === new URLSearchParams(location.search).get("route"))?.name ?? PLACE.routes[0].name;
 const rupees = (n: number) => `Rs ${n.toLocaleString("en-IN")}`;
 
 const icons = { hatch: Car, sedan: CarTaxiFront, suv: CarFront, van: Bus };
@@ -26,21 +24,6 @@ function Icon({ id }: { id: string }) {
 export default function App() {
   useFx();
   useFlair();
-  const [routeName, setRoute] = useState(initialRoute);
-  const [carId, setCar] = useState("sedan");
-  const [round, setRound] = useState(false);
-  const route = PLACE.routes.find((r) => r.name === routeName) ?? PLACE.routes[0];
-  const car = PLACE.cars.find((c) => c.id === carId) ?? PLACE.cars[0];
-  const total = fare(route.km, car.perKm, round);
-  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
-
-  const book = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const v = Object.fromEntries(new FormData(e.currentTarget)) as { name: string; pickup: string; date: string; time: string };
-    const trip = { route: route.name, car: car.name, round, total };
-    window.open(whatsappUrl(PLACE.phone, bookingMessage(PLACE.name, trip, v)), "_blank", "noopener");
-  };
-
 
   const Head = ({ title, text, image }: { title: string; text: string; image: string }) => (
     <section className="hero-photo flex min-h-[34svh] items-center bg-navy py-12 text-white [--shade:linear-gradient(90deg,color-mix(in_oklab,var(--color-navy)_92%,transparent),color-mix(in_oklab,var(--color-navy)_55%,transparent))]">
@@ -71,52 +54,7 @@ export default function App() {
       <main id="main" tabIndex={-1}>
         {page === "home" && (
           <>
-            <div className="bg-navy text-white">
-        <section className="hero-photo py-10 md:py-16 [--shade:linear-gradient(90deg,color-mix(in_oklab,var(--color-navy)_92%,transparent),color-mix(in_oklab,var(--color-navy)_55%,transparent))]">
-          <img src={photo("hero")} alt="" fetchPriority="high" />
-          <div className="wrap grid items-center gap-10 lg:grid-cols-[3fr_2fr]">
-          <div>
-            <p className="font-semibold text-taxi">{PLACE.tagline}</p>
-            <h1 className="mt-4 text-5xl font-extrabold leading-tight tracking-tight md:text-7xl"><Words text="Know the fare" /> <span className="text-taxi"><Words text="before you go." from={3} /></span></h1>
-            <p className="mt-5 max-w-md text-lg text-white/75">Choose where you are going and which car. See the estimate, then send the booking on WhatsApp.</p>
-            <p className="mt-4 text-sm text-white/75">{PLACE.hoursText}</p>
-          </div>
-
-          <form id="book" aria-label="Book a cab" onSubmit={book} className="grid scroll-mt-20 gap-4 rounded-2xl bg-white p-5 text-ink shadow-xl sm:p-6">
-            <label className="label">Going to
-              <select className="field" value={routeName} onChange={(e) => setRoute(e.target.value)}>
-                {PLACE.routes.map((r) => <option key={r.name} value={r.name}>{r.name} ({r.km} km)</option>)}
-              </select>
-            </label>
-            <div className="grid grid-cols-2 gap-3">
-              <label className="label">Car
-                <select className="field" value={carId} onChange={(e) => setCar(e.target.value)}>
-                  {PLACE.cars.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-                </select>
-              </label>
-              <label className="label">Trip
-                <select className="field" value={round ? "round" : "one"} onChange={(e) => setRound(e.target.value === "round")}>
-                  <option value="one">One way</option><option value="round">Round trip</option>
-                </select>
-              </label>
-            </div>
-            <p className="rounded-lg bg-navy px-4 py-3 text-white" aria-live="polite" aria-atomic="true">
-              <span className="block text-sm text-white/75">Estimated fare</span>
-              <strong className="text-3xl text-taxi">{rupees(total)}</strong>
-              <span className="block text-sm text-white/75">{route.km * (round ? 2 : 1)} km at Rs {car.perKm} per km. Tolls and parking extra.</span>
-            </p>
-            <label className="label">Your name<input className="field" name="name" required maxLength={60} pattern=".*\S.*" autoComplete="name" /></label>
-            <label className="label">Pickup point<input className="field" name="pickup" required maxLength={120} pattern=".*\S.*" /></label>
-            <div className="grid grid-cols-2 gap-3">
-              <label className="label">Date<input className="field" name="date" type="date" required min={today} defaultValue={today} /></label>
-              <label className="label">Time<input className="field" name="time" type="time" required defaultValue="06:00" /></label>
-            </div>
-            <button className="btn btn-taxi" type="submit"><MessageCircle size={18} aria-hidden />Book on WhatsApp<span className="sr-only"> (opens in a new tab)</span></button>
-          </form>
-          </div>
-        </section>
-              <div className="road" aria-hidden />
-            </div>
+            <Hero />
 
       <div className="py-4"><PhotoStrip names={["s1", "s2", "s3", "s4", "s5", "s6"]} /></div>
 

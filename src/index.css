@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./fx.css";
 @import "./intro.css";
+@import "./hero.css";
 @import "@fontsource-variable/sora";
 
 @theme {
