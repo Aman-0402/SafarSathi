@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Clock, Route as RouteIcon } from "lucide-react";
 import { fare } from "./logic.js";
 import { PLACE } from "./site";
@@ -9,6 +9,27 @@ const rupees = (n: number) => `Rs ${n.toLocaleString("en-IN")}`;
 // Nearest first, so the longest bar is always last.
 const routes = [...PLACE.routes].sort((a, b) => a.km - b.km);
 const farthest = routes[routes.length - 1].km;
+
+/** A rupee amount that rolls to its new value, so a change of car or trip is seen. Plain text for reduced motion. */
+function Money({ value }: { value: number }) {
+  const [shown, setShown] = useState(value);
+  const from = useRef(value);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { setShown(value); from.current = value; return; }
+    const start = from.current, t0 = performance.now();
+    let raf = 0;
+    const tick = (now: number) => {
+      const k = Math.min(1, (now - t0) / 450);
+      const v = Math.round(start + (value - start) * (1 - Math.pow(1 - k, 3)));
+      from.current = v;
+      setShown(v);
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value]);
+  return <>{rupees(shown)}</>;
+}
 
 /** Pick a car and a trip type once; every route card and the fare table follow. */
 export function RoutePlanner() {
@@ -40,7 +61,7 @@ export function RoutePlanner() {
             <article key={r.name} className="rcard" data-reveal data-tilt>
               <div className="flex items-start justify-between gap-3">
                 <h3 className="text-xl font-extrabold">Bokaro to {r.name}</h3>
-                <strong key={total} className="rc-fare">{rupees(total)}</strong>
+                <strong className="rc-fare"><Money value={total} /></strong>
               </div>
               <div className="rc-bar" aria-hidden><i style={{ width: `${Math.round((r.km / farthest) * 100)}%` }} /></div>
               <p className="rc-meta">
@@ -65,7 +86,7 @@ export function RoutePlanner() {
               <tr key={r.name}>
                 <th scope="row">{r.name}</th>
                 <td>{r.km * (round ? 2 : 1)} km</td>
-                {PLACE.cars.map((c) => <td key={c.id} data-on={c.id === carId || undefined}>{rupees(fare(r.km, c.perKm, round))}</td>)}
+                {PLACE.cars.map((c) => <td key={c.id} data-on={c.id === carId || undefined}><Money value={fare(r.km, c.perKm, round)} /></td>)}
               </tr>
             ))}
           </tbody>

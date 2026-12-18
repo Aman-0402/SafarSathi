@@ -41,7 +41,7 @@ export function useFx() {
     };
     const move = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
-      const card = (e.target as Element).closest<HTMLElement>(".kinds li, .fleet");
+      const card = (e.target as Element).closest<HTMLElement>(".kinds li, .fleet, .rcard");
       if (card) {
         const c = card.getBoundingClientRect();
         card.style.setProperty("--mx", `${e.clientX - c.left}px`);
