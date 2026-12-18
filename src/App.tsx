@@ -3,13 +3,13 @@ import { Bus, Car, CarFront, CarTaxiFront, MapPin, MessageCircle, Phone, Users }
 import { bookingMessage, fare, whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
 import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
-import { Band, Faq, Steps } from "./sections";
+import { Band, Faq, Gallery, Steps } from "./sections";
 import { href, page } from "./nav";
 
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question.`);
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
-const NAV = [["Home", ""], ["Routes and cars", "rides/"], ["About", "about/"], ["Contact", "contact/"]] as const;
-const current = { home: "", main: "rides/", about: "about/", contact: "contact/" }[page];
+const NAV = [["Home", ""], ["Routes and cars", "rides/"], ["About", "about/"], ["Gallery", "gallery/"], ["Contact", "contact/"]] as const;
+const current = { home: "", main: "rides/", about: "about/", gallery: "gallery/", contact: "contact/" }[page];
 // A route link from the Rides page opens Home with that route already chosen.
 const initialRoute = PLACE.routes.find((r) => r.name === new URLSearchParams(location.search).get("route"))?.name ?? PLACE.routes[0].name;
 const rupees = (n: number) => `Rs ${n.toLocaleString("en-IN")}`;
@@ -51,7 +51,6 @@ export default function App() {
 
   return (
     <>
-      <p className="bg-taxi px-4 py-2 text-center text-sm font-semibold">Sample website. Name, address, distances and rates are placeholders.</p>
 
       <header className="sticky top-0 z-20 bg-navy/95 text-white backdrop-blur">
         <div className="wrap flex items-center justify-between gap-3 py-3">
@@ -61,6 +60,9 @@ export default function App() {
           </nav>
           <a className="btn btn-taxi" href={page === "home" ? "#book" : href("#book")}>Book a cab</a>
         </div>
+        <nav aria-label="Pages (phone)" className="wrap flex gap-5 overflow-x-auto pb-2 text-sm font-bold whitespace-nowrap md:hidden">
+          {NAV.map(([label, slug]) => <a key={label} href={href(slug)} aria-current={slug === current ? "page" : undefined} className="navlink">{label}</a>)}
+        </nav>
       </header>
 
       <main>
@@ -158,14 +160,18 @@ export default function App() {
             <section className="wrap grid items-center gap-10 py-14 lg:grid-cols-2">
               <div data-reveal>
                 <h2 className="title">Drivers who know the road</h2>
-                <p className="mt-4 text-lg text-muted">
-                  SafarSathi is a sample taxi service. Replace this with the owner's story: how many cars, how long in business and where you go.
-                </p>
-                <p className="mt-3 text-lg text-muted">Everything on this page is placeholder text and stock photography.</p>
+                <p className="mt-4 text-lg text-muted">SafarSathi runs clean cars with drivers who know the roads in and around Bokaro. Fares are worked out from distance before you book, so there are no surprises at the end of the trip. Airport drops, station pickups, weddings and weekend trips are all part of a normal day for us.</p>
               </div>
               <Pic name="s5" alt="" className="zoom aspect-[4/3] rounded-2xl" />
             </section>
         <Faq items={[["Is the fare final?","It is an estimate from distance and rate. Tolls and parking are extra."],["Do I pay online?","No. This website takes no payment."],["My place is not in the list.","Message on WhatsApp with the place name and ask for a fare."],["Can I book a round trip?","Yes. Choose round trip and the fare counts both directions."]]} />
+          </>
+        )}
+
+        {page === "gallery" && (
+          <>
+            <Head title="Gallery" text="A look around." image="s6" />
+            <Gallery names={["hero","s1","s2","s3","s4","s5","s6"]} />
           </>
         )}
 

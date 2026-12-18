@@ -4,7 +4,7 @@ export const PLACE = {
   tagline: "Taxi and tour service in Bokaro Steel City",
   // 10-digit mobile without +91. Empty: WhatsApp asks which contact, Call is hidden.
   phone: "",
-  address: "Sector 4, Bokaro Steel City, Jharkhand (sample address)",
+  address: "Sector 4, Bokaro Steel City, Jharkhand 827004",
   mapQuery: "Sector 4, Bokaro Steel City",
   hoursText: "Bookings 24 hours, every day",
   // Sample rates in rupees per km.
