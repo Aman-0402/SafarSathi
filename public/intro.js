@@ -9,7 +9,7 @@
   } catch (e) {}
   if (skip) { root.classList.add('no-intro'); return; }
   function end() { root.classList.add('no-intro'); }
-  setTimeout(end, 4200);
+  setTimeout(end, 4900);
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.intro-skip')) end(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') end(); });
 })();

@@ -54,7 +54,7 @@ To add a page: copy a `<slug>/index.html`, set `data-page`, add it to `input` in
 | `src/logic.js` | fare and booking message. Tested in `test/`. |
 | `src/fx.tsx` | Scroll reveal, card tilt, smooth scroll, headline words, photo strip, photo placeholder |
 | `src/fx.css` | Shared animations and reduced-motion switch-off |
-| `src/intro.css`, `public/intro.js`, markup at the top of `index.html` body | Welcome animation on Home: a 3D taxi (plain CSS 3D) on a moving road, about 4 seconds, Skip button and Escape. `intro.js` skips it for repeat visits (sessionStorage `ss-intro`) and reduced motion. Pure CSS ends it, so it never sticks without scripts. |
+| `src/intro.css`, `public/intro.js`, markup at the top of `index.html` body | Welcome animation on Home, about 4.5 seconds: a side-view taxi (SVG) rolls in, headlights on, cruises through a Bokaro-style dusk (steel plant chimneys, cooling towers, street lamps), then pulls away. Layers sit at different CSS 3D depths and slide at different speeds (parallax), with a camera sway. Skip button and Escape. `intro.js` skips it for repeat visits (sessionStorage `ss-intro`) and reduced motion; pure CSS ends it, so it never sticks without scripts. The HTML block is generated, so edit carefully; do not name a class `.road` (the hero road uses it). |
 | `scripts/budget.mjs` | Speed budget (`npm run budget`, run in CI after build): JS 90 KB gzip, CSS 20 KB gzip, largest photo 250 KB |
 | `src/sections.tsx` | How-it-works steps, questions and closing band |
 | `src/index.css` | Theme colours, fonts, buttons |
@@ -73,6 +73,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-18: loading animation redone to look realistic: SVG taxi with glass, silhouettes, gloss, checker stripe, spinning rims, headlight beam and exhaust; layered dusk skyline, tree line and street lamps with parallax and camera sway; speed lines; the taxi drives off as the curtain lifts.
 - 2026-12-18: accessibility and speed pass, plus a welcome animation.
   - Intro: 3D taxi on a moving road with the name and a progress bar (see file map).
   - Accessibility: skip link, `main` target, `dt` before `dd` in stat lists (looked the same with `column-reverse`), live regions for the fare and trip numbers, screen readers get final count-up numbers, "opens in a new tab" hints, form name, scroll padding under the sticky header and phone bar. axe-core (WCAG 2.2 AA plus best practice) reports 0 violations on all five pages.
