@@ -1,4 +1,4 @@
-import { Bus, Car, CarFront, CarTaxiFront, Heart, Mountain, Plane, Route, TrainFront, Users } from "lucide-react";
+import { Bus, Car, CarFront, CarTaxiFront, Heart, MessageCircle, Mountain, Plane, Route, Search, TrainFront, Users } from "lucide-react";
 import { fare } from "./logic.js";
 import { PLACE } from "./site";
 import { href } from "./nav";
@@ -87,16 +87,50 @@ export function Fleet({ title = "Pick your car", showAll = true }: { title?: str
  * "How a ride works". Where the browser supports scroll-driven animation (and the screen is big enough), the section pins to the
  * screen and a taxi drives along the road, lighting each step as it arrives. Everywhere else it is a plain row of three cards.
  */
+const PINS = [[Search, "Check"], [MessageCircle, "Send"], [CarFront, "Ride"]] as const;
+
+/** Far skyline: a steel plant with chimneys and cooling towers. Drawn, not a photo. */
+function Skyline() {
+  const stacks = [60, 230, 470, 700, 930, 1110];
+  return (
+    <svg className="jr-far" viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M0 120 V92 H40 V80 H90 V96 H150 V70 H210 V90 H300 V84 H360 L380 40 H440 L460 84 H560 V74 H620 V94 H680 V66 H760 L780 30 H840 L860 66 H900 V88 H980 V76 H1050 V92 H1120 V82 H1200 V120Z" fill="#1e4d90" />
+      {stacks.map((x, i) => (
+        <g key={x}>
+          <rect x={x} y={i % 2 ? 22 : 34} width="14" height={i % 2 ? 80 : 68} fill="#2a5ca3" />
+          <rect x={x} y={i % 2 ? 30 : 42} width="14" height="8" fill="#e4572e" opacity=".85" />
+          <circle className="jr-smoke" style={{ animationDelay: `${i * 0.7}s` }} cx={x + 7} cy={i % 2 ? 16 : 28} r="7" fill="#fff" opacity=".16" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function Trees() {
+  const xs = Array.from({ length: 26 }, (_, i) => i * 46 + (i % 3) * 9);
+  return (
+    <svg className="jr-near" viewBox="0 0 1200 80" preserveAspectRatio="none">
+      {xs.map((x, i) => <path key={x} d={`M${x} 80 L${x + 14} ${26 - (i % 4) * 5} L${x + 28} 80Z`} fill={i % 2 ? "#0b2447" : "#0e2c55"} />)}
+    </svg>
+  );
+}
+
+/** The "How a ride works" section. With scroll-driven animation and room (see scroll.css) it pins on screen: a night road scrolls past while the taxi reaches each step. Otherwise it is plain step cards. */
 export function RideJourney({ title, steps }: { title: string; steps: [string, string][] }) {
   return (
     <section className="journey">
       <div className="journey-pin wrap">
-        <div>
+        <div className="journey-head">
           <h2 className="title" data-reveal>{title}</h2>
-          <p className="journey-hint">Keep scrolling. The taxi shows each step.</p>
+          <p className="journey-hint"><span className="jh-a">Keep scrolling. The taxi shows each step.</span><a className="jh-b" href={href("#book")}>Ready? Check your fare</a></p>
         </div>
         <div className="journey-road" aria-hidden>
-          <i className="jr-line" /><i className="jr-fill" />
+          <Skyline />
+          <Trees />
+          <div className="jr-tar"><i className="jr-dashes" /></div>
+          {PINS.map(([Icon, label], i) => (
+            <span key={label} className={`jr-pin jr-pin-${i + 1}`}><span className="jr-pin-dot"><Icon size={18} /></span><span className="jr-pin-label">{label}</span></span>
+          ))}
           <span className="jr-taxi"><MiniTaxi id="journey" /></span>
         </div>
         <ol className="steps">

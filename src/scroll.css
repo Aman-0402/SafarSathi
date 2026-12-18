@@ -7,6 +7,7 @@
 .mini-taxi { display: block; width: 100%; height: auto; overflow: visible; }
 .mt-wheel { transform-box: fill-box; transform-origin: center; }
 .road-lane, .journey-road, .journey-hint { display: none; }
+.jh-b { display: none; }
 
 /* Title underline that draws itself when the heading appears. Needs only the reveal script. */
 .fx .title::after { content: ""; display: block; width: 0; height: 4px; margin-top: 0.6rem; border-radius: 2px; background: var(--color-taxi); transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s; }
@@ -55,15 +56,38 @@
 
     /* Pinned ride: the section stays on screen while a taxi drives the road and lights each step. Large screens only. */
     @media (min-width: 48rem) and (min-height: 36rem) {
-      .journey { height: 320svh; view-timeline: --journey block; }
-      .journey-pin { position: sticky; top: 4.5rem; display: grid; height: calc(100svh - 4.5rem); align-content: center; gap: 2.5rem; padding-block: 1rem; }
-      .journey-hint { display: block; margin-top: 0.5rem; color: var(--color-muted); }
-      .journey-road { position: relative; display: block; height: 6.5rem; container-type: inline-size; }
-      .jr-line, .jr-fill { position: absolute; left: 0; right: 0; bottom: 0.7rem; height: 6px; border-radius: 3px; }
-      .jr-line { background: color-mix(in oklab, var(--color-navy) 16%, transparent); }
-      .jr-fill { background: var(--color-taxi); transform-origin: left; animation: jr-fill linear both; animation-timeline: --journey; animation-range: cover 24% cover 76%; }
-      @keyframes jr-fill { from { scale: 0 1; } }
-      .jr-taxi { position: absolute; left: 0; bottom: 0; width: 9rem; animation: jr-drive linear both; animation-timeline: --journey; animation-range: cover 24% cover 76%; }
+      .journey { height: 340svh; view-timeline: --journey block; }
+      .journey-pin { position: sticky; top: 4.5rem; display: grid; height: calc(100svh - 4.5rem); align-content: center; gap: 1.25rem; padding-block: 0.75rem; }
+      .journey-hint { position: relative; display: block; margin-top: 0.4rem; color: var(--color-muted); }
+      .jh-b { display: block; position: absolute; left: 0; top: 0; font-weight: 800; color: var(--color-navy); text-decoration: underline; text-decoration-color: var(--color-taxi); text-decoration-thickness: 3px; text-underline-offset: 4px; opacity: 0; visibility: hidden; animation: jh-in linear both; animation-timeline: --journey; animation-range: cover 66% cover 74%; }
+      .jh-a { animation: jh-out linear both; animation-timeline: --journey; animation-range: cover 62% cover 68%; }
+      @keyframes jh-in { from { opacity: 0; translate: 0 0.5rem; visibility: hidden; } to { opacity: 1; translate: 0 0; visibility: visible; } }
+      @keyframes jh-out { to { opacity: 0; } }
+
+      /* The night road. */
+      .journey-road { position: relative; display: block; height: clamp(12rem, 34svh, 17rem); overflow: hidden; container-type: inline-size; border-radius: 1.25rem; background: radial-gradient(1px 1px at 12% 22%, #fff, transparent), radial-gradient(1.5px 1.5px at 33% 12%, #fff, transparent), radial-gradient(1px 1px at 58% 28%, #fff, transparent), radial-gradient(1.5px 1.5px at 78% 14%, #fff, transparent), radial-gradient(1px 1px at 90% 30%, #fff, transparent), linear-gradient(#071a38, #1d4a8c 78%, #f08a3c 130%); box-shadow: 0 26px 50px -28px rgb(3 8 20 / 0.7); }
+      .jr-far { position: absolute; left: 0; bottom: 3.4rem; width: 150cqw; height: 50%; animation: jr-far linear both; animation-timeline: --journey; animation-range: cover 24% cover 76%; }
+      .jr-near { position: absolute; left: 0; bottom: 3.1rem; width: 210cqw; height: 24%; animation: jr-near linear both; animation-timeline: --journey; animation-range: cover 24% cover 76%; }
+      @keyframes jr-far { to { translate: -30% 0; } }
+      @keyframes jr-near { to { translate: -45% 0; } }
+      .jr-smoke { animation: jr-puff 4s ease-out infinite; transform-box: fill-box; }
+      @keyframes jr-puff { from { transform: translateY(8px) scale(0.6); opacity: 0.3; } to { transform: translateY(-14px) scale(1.5); opacity: 0; } }
+      .jr-tar { position: absolute; inset: auto 0 0 0; height: 3.4rem; background: linear-gradient(#26364f, #172338); border-top: 3px solid #3d5273; }
+      .jr-dashes { position: absolute; inset: 1.35rem 0 auto 0; height: 4px; background: repeating-linear-gradient(90deg, var(--color-taxi) 0 2rem, transparent 2rem 4.5rem); animation: jr-dash linear both; animation-timeline: --journey; animation-range: cover 24% cover 76%; }
+      @keyframes jr-dash { to { background-position-x: -58.5rem; } }
+
+      /* Three stops along the road; each lights up as the taxi reaches it (same ranges as the step cards). */
+      .jr-pin { position: absolute; bottom: 4.2rem; display: grid; justify-items: center; gap: 0.25rem; translate: -50% 0; opacity: 0.4; scale: 0.85; animation: pin-on linear both; animation-timeline: --journey; }
+      .jr-pin-1 { left: calc(4.5rem + 0.17 * (100cqw - 9rem)); animation-range: cover 30% cover 35%; }
+      .jr-pin-2 { left: calc(4.5rem + 0.5 * (100cqw - 9rem)); animation-range: cover 47% cover 52%; }
+      .jr-pin-3 { left: calc(4.5rem + 0.83 * (100cqw - 9rem)); animation-range: cover 64% cover 69%; }
+      .jr-pin-dot { display: grid; width: 2.6rem; height: 2.6rem; place-items: center; border-radius: 50% 50% 50% 0; rotate: -45deg; background: var(--color-taxi); color: var(--color-ink); box-shadow: 0 0 0 0 rgb(252 191 20 / 0.6); }
+      .jr-pin-dot > svg { rotate: 45deg; }
+      .jr-pin-label { border-radius: 999px; background: rgb(255 255 255 / 0.14); padding: 0.1rem 0.6rem; font-size: 0.75rem; font-weight: 800; color: #fff; }
+      @keyframes pin-on { to { opacity: 1; scale: 1; translate: -50% -0.4rem; } }
+
+      .jr-taxi { position: absolute; left: 0; bottom: 0.15rem; width: 9rem; animation: jr-drive linear both; animation-timeline: --journey; animation-range: cover 24% cover 76%; }
+      .jr-taxi::after { content: ""; position: absolute; left: 92%; bottom: 0.9rem; width: 9rem; height: 2.4rem; background: linear-gradient(90deg, rgb(255 244 190 / 0.55), transparent); clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 70%); pointer-events: none; }
       @keyframes jr-drive { to { translate: calc(100cqw - 9rem) 0; } }
       .jr-taxi .mt-wheel { animation: roll-long linear both; animation-timeline: --journey; animation-range: cover 24% cover 76%; }
       @keyframes roll-long { to { rotate: 2160deg; } }

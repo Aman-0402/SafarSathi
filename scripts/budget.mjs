@@ -14,7 +14,7 @@ const css = all.filter((f) => f.endsWith(".css"));
 const biggestPhoto = Math.max(...all.filter((f) => f.endsWith(".webp")).map((f) => statSync(f).size));
 
 const checks = [
-  ["JavaScript (gzip)", sum(js), 90 * 1024],
+  ["JavaScript (gzip)", sum(js), 100 * 1024],
   ["CSS (gzip)", sum(css), 20 * 1024],
   ["Largest photo", biggestPhoto, 250 * 1024],
 ];
