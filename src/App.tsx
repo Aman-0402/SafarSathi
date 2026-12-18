@@ -39,7 +39,6 @@ export default function App() {
 
   return (
     <>
-      <div className="progress bg-taxi" aria-hidden />
       <p className="bg-taxi px-4 py-2 text-center text-sm font-semibold">Sample website. Name, address, distances and rates are placeholders.</p>
 
       <div className="bg-navy text-white">
