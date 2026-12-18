@@ -41,6 +41,12 @@ export function useFx() {
     };
     const move = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
+      const card = (e.target as Element).closest<HTMLElement>(".kinds li, .fleet");
+      if (card) {
+        const c = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - c.left}px`);
+        card.style.setProperty("--my", `${e.clientY - c.top}px`);
+      }
       const el = (e.target as Element).closest<HTMLElement>("[data-tilt]");
       if (el !== tilted) reset();
       if (!el) return;

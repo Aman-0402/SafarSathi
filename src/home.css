@@ -32,3 +32,16 @@
   .kinds h3 { margin-top: 0; font-size: 1.05rem; }
   .kinds p { margin-top: 0.1rem; font-size: 0.9rem; }
 }
+
+/* Hover life and a cursor glow on Home cards (the glow position comes from useFx). */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .kinds li, .fleet { position: relative; transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.35s, border-color 0.35s; }
+  .kinds li::before, .fleet::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.3s;
+    background: radial-gradient(14rem circle at var(--mx, 50%) var(--my, 50%), rgb(252 191 20 / 0.22), transparent 70%); }
+  .kinds li:hover, .fleet:hover { transform: translateY(-6px); border-color: var(--color-taxi); box-shadow: 0 22px 40px -22px rgb(10 37 80 / 0.55); }
+  .kinds li:hover::before, .fleet:hover::before { opacity: 1; }
+  .kind-icon { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s, color 0.3s; }
+  .kinds li:hover .kind-icon { transform: rotate(-8deg) scale(1.12); background: var(--color-taxi); color: var(--color-ink); }
+  .fleet-top svg { transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
+  .fleet:hover .fleet-top svg { transform: translateX(0.6rem) scale(1.08); }
+}
