@@ -49,6 +49,7 @@ To add a page: copy a `<slug>/index.html`, set `data-page`, add it to `input` in
 |---|---|
 | `src/site.ts` | Name, phone, address, hours, prices, "Website by" line. Start here to adapt it for a client. |
 | `src/home.tsx`, `src/home.css` | Home cards: `TripKinds`, `Fleet`, and the shared `FAQ_ITEMS`. |
+| `src/gallery.tsx`, `src/gallery.css` | Gallery page: `PhotoWall` with filters and viewer. Edit the `SHOTS` list when photos change. |
 | `src/about.tsx`, `src/about.css` | About page: `Story`, `Promises`, `Reach`. |
 | `src/rides.tsx`, `src/rides.css` | Routes and cars page: `RoutePlanner` (cards and fare table). |
 | `src/hero.tsx` | Home hero and booking card (state for route, car, trip). |
@@ -77,6 +78,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-18: Gallery page redone (`src/gallery.tsx`, `src/gallery.css`; the old `Gallery` and its CSS were removed). Filter chips (all, highways, hills, forest lanes) with a live photo count, captions that slide up on hover and stay visible on touch screens, and a new viewer: arrows, swipe, Home and End keys, a thumbnail strip, caption and "3 of 7", next photo preloaded. Each photo now has a real description (what it shows) instead of empty alt text. Closing band added. axe: 0 violations. When photos are replaced, edit the `SHOTS` list.
 - 2026-12-18: About page redone (`src/about.tsx`, `src/about.css`). New order: story with two overlapping photos and a place badge, "What you can count on" cards, stats, a navy "Where we go from Bokaro" panel (each place opens the booking form with it chosen), common questions, and a closing band. All claims come from text the site already had; no team, years or customer numbers were invented. axe: 0 violations.
 - 2026-12-18: Home hero made compact so it fits one screen (checked 1280x720 and 1920x1080): smaller headline, tagline as eyebrow, hours moved into the trust list, and a tighter booking card (route and trip on one row, four car tiles in a row, a one-line fare box, name and pickup side by side). Section height is the window under the header (`.hero2` in `src/hero.css`).
 - 2026-12-18: Routes and cars page redone (`src/rides.tsx`, `src/rides.css`). A car picker and one way / round trip switch drive every route card (nearest first, distance bar, drive time, fare) and a fare table of every route by every car with the chosen car highlighted. Cars section reuses `Fleet`; closing band asks about places not on the list. Book links pass `?route=&car=&trip=round`, which the hero reads. Added `driveTime()` in `src/extras.tsx`. axe: 0 violations; no sideways scroll at 320, 390 or 768.

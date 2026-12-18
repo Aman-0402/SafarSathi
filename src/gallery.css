@@ -1,0 +1,36 @@
+/* Gallery page: filter bar, caption overlays and the photo viewer. */
+.wall-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin-bottom: 1.5rem; }
+.wall { columns: 1; column-gap: 1rem; }
+@media (min-width: 40rem) { .wall { columns: 2; } }
+@media (min-width: 64rem) { .wall { columns: 3; } }
+@media (min-width: 96rem) { .wall { columns: 4; } }
+.wall li { break-inside: avoid; margin-bottom: 1rem; }
+.wall button { position: relative; display: block; width: 100%; cursor: zoom-in; overflow: hidden; border-radius: 1rem; background: #fff; }
+.wall img { display: block; width: 100%; height: auto; transition: transform 0.6s ease; }
+.wall button:hover img { transform: scale(1.05); }
+.wall-cap { position: absolute; inset: auto 0 0 0; padding: 3rem 1rem 0.9rem; background: linear-gradient(transparent, rgb(3 8 20 / 0.8)); color: #fff; font-size: 0.9rem; font-weight: 600; text-align: left; opacity: 0; transform: translateY(0.5rem); transition: opacity 0.3s ease, transform 0.3s ease; }
+.wall button:hover .wall-cap, .wall button:focus-visible .wall-cap { opacity: 1; transform: none; }
+.wall-icon { position: absolute; right: 0.75rem; top: 0.75rem; padding: 0.4rem; box-sizing: content-box; border-radius: 999px; background: rgb(255 255 255 / 0.92); color: var(--color-ink); opacity: 0; transition: opacity 0.3s ease; }
+.wall button:hover .wall-icon, .wall button:focus-visible .wall-icon { opacity: 1; }
+/* Touch screens have no hover, so the caption is always there. */
+@media (hover: none) { .wall-cap { opacity: 1; transform: none; } }
+
+.lb { margin: auto; width: min(96vw, 1200px); max-width: none; max-height: 96svh; overflow: visible; border: 0; background: transparent; padding: 0; color: #fff; }
+.lb[open] { animation: lb-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes lb-in { from { opacity: 0; transform: scale(0.97); } }
+.lb::backdrop { background: rgb(3 8 20 / 0.92); }
+.lb-stage { position: relative; display: grid; place-items: center; touch-action: pan-y; }
+.lb-stage img { display: block; width: auto; height: auto; max-width: 100%; max-height: 68svh; border-radius: 0.9rem; animation: lb-in 0.3s ease; user-select: none; }
+.lb-cap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; margin: 0.9rem 0.25rem 0; }
+.lb-cap span { font-size: 0.9rem; color: rgb(255 255 255 / 0.75); }
+.lb-thumbs { display: flex; gap: 0.5rem; margin-top: 0.9rem; padding: 0.25rem; overflow-x: auto; justify-content: center; scrollbar-width: thin; }
+.lb-thumbs button { display: block; width: 4.5rem; aspect-ratio: 4 / 3; overflow: hidden; border: 2px solid transparent; border-radius: 0.5rem; opacity: 0.6; cursor: pointer; }
+.lb-thumbs button:hover { opacity: 1; }
+.lb-thumbs button[aria-current] { border-color: var(--color-taxi); opacity: 1; }
+.lb-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+.lb-btn { position: absolute; display: grid; width: 3rem; height: 3rem; cursor: pointer; place-items: center; border-radius: 999px; background: rgb(255 255 255 / 0.92); color: #111; transition: transform 0.2s ease; }
+.lb-btn:hover { transform: scale(1.08); }
+.lb-prev { left: 0.5rem; top: 50%; translate: 0 -50%; }
+.lb-next { right: 0.5rem; top: 50%; translate: 0 -50%; }
+.lb-close { right: 0.5rem; top: -3.5rem; }
+@media (max-width: 40rem) { .lb-close { top: -3.25rem; } .lb-thumbs { justify-content: flex-start; } }

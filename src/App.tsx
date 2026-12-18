@@ -2,7 +2,8 @@ import { CarFront, MapPin, MessageCircle, Phone } from "lucide-react";
 import { whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
 import { photo, PhotoStrip, useFx, Words } from "./fx";
-import { Band, Faq, Gallery, Steps } from "./sections";
+import { Band, Faq, Steps } from "./sections";
+import { PhotoWall } from "./gallery";
 import { href, page } from "./nav";
 import { Marquee, Stats, useFlair } from "./flair";
 import { TripMap, STATS, WORDS } from "./extras";
@@ -88,8 +89,9 @@ export default function App() {
 
         {page === "gallery" && (
           <>
-            <Head title="Gallery" text="A look around." image="s6" />
-            <Gallery names={["hero","s1","s2","s3","s4","s5","s6"]} />
+            <Head title="Gallery" text="Roads, hills and forest lanes. Tap a photo to see it large." image="s6" />
+            <PhotoWall />
+            <Band image="hero" title="Ready for the road?"><a href={href("#book")}>Book a cab</a><a href={hello} target="_blank" rel="noreferrer">Ask on WhatsApp<span className="sr-only"> (opens in a new tab)</span></a></Band>
           </>
         )}
 
