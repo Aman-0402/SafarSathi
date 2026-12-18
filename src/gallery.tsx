@@ -20,16 +20,24 @@ const FILTERS = [["all", "All photos"], ["highways", "Highways"], ["hills", "Hil
 export function PhotoWall() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number][0]>("all");
   const [at, setAt] = useState(0);
+  const [dir, setDir] = useState(1);
   const box = useRef<HTMLDialogElement>(null);
   const startX = useRef<number | null>(null);
   const list = SHOTS.filter((s) => filter === "all" || s.tags.includes(filter));
-  const go = (n: number) => setAt((i) => (i + n + list.length) % list.length);
+  const go = (n: number) => { setDir(n); setAt((i) => (i + n + list.length) % list.length); };
+  const pick = (i: number) => { setDir(i >= at ? 1 : -1); setAt(i); };
   const shot = list[Math.min(at, list.length - 1)];
 
   // Fetch the neighbours so the arrows feel instant.
   useEffect(() => {
     for (const n of [1, -1]) new Image().src = photo(list[(at + n + list.length) % list.length].name);
   }, [at, list]);
+
+  // Keep the current thumbnail in view while moving through the photos.
+  useEffect(() => {
+    const quiet = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    box.current?.querySelector("[aria-current]")?.scrollIntoView({ inline: "center", block: "nearest", behavior: quiet ? "auto" : "smooth" });
+  }, [at, filter]);
 
   const swipeEnd = (e: PointerEvent) => {
     if (startX.current === null) return;
@@ -47,9 +55,9 @@ export function PhotoWall() {
         <p className="text-sm font-semibold text-muted" aria-live="polite">{list.length} {list.length === 1 ? "photo" : "photos"}</p>
       </div>
 
-      <ul className="wall">
+      <ul className="wall" key={filter}>
         {list.map((s, i) => (
-          <li key={s.name} data-reveal>
+          <li key={s.name} data-reveal="zoom" data-tilt>
             <button type="button" aria-label={`Open: ${s.alt}`} onClick={() => { setAt(i); box.current?.showModal(); }}>
               <img src={photo(s.name)} alt="" width={SIZE[s.name][0]} height={SIZE[s.name][1]} loading="lazy" decoding="async" />
               <span className="wall-cap">{s.alt}</span>
@@ -60,16 +68,16 @@ export function PhotoWall() {
       </ul>
 
       <dialog ref={box} className="lb" aria-label="Photo viewer" onClick={(e) => e.target === e.currentTarget && box.current?.close()}
-        onKeyDown={(e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); if (e.key === "Home") setAt(0); if (e.key === "End") setAt(list.length - 1); }}>
+        onKeyDown={(e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); if (e.key === "Home") pick(0); if (e.key === "End") pick(list.length - 1); }}>
         <div className="lb-stage" onPointerDown={(e) => (startX.current = e.clientX)} onPointerUp={swipeEnd} onPointerCancel={() => (startX.current = null)}>
-          <img key={shot.name} src={photo(shot.name)} alt={shot.alt} width={SIZE[shot.name][0]} height={SIZE[shot.name][1]} draggable={false} />
+          <img key={shot.name} className={dir > 0 ? "lb-from-r" : "lb-from-l"} src={photo(shot.name)} alt={shot.alt} width={SIZE[shot.name][0]} height={SIZE[shot.name][1]} draggable={false} />
           <button type="button" className="lb-btn lb-prev" aria-label="Previous photo" onClick={() => go(-1)}><ChevronLeft aria-hidden /></button>
           <button type="button" className="lb-btn lb-next" aria-label="Next photo" onClick={() => go(1)}><ChevronRight aria-hidden /></button>
         </div>
         <p className="lb-cap" aria-live="polite"><strong>{shot.alt}</strong><span>{at + 1} of {list.length}</span></p>
         <ul className="lb-thumbs">
           {list.map((s, i) => (
-            <li key={s.name}><button type="button" aria-label={`Show: ${s.alt}`} aria-current={i === at || undefined} onClick={() => setAt(i)}><img src={photo(s.name)} alt="" loading="lazy" /></button></li>
+            <li key={s.name}><button type="button" aria-label={`Show: ${s.alt}`} aria-current={i === at || undefined} onClick={() => pick(i)}><img src={photo(s.name)} alt="" loading="lazy" /></button></li>
           ))}
         </ul>
         <button type="button" className="lb-btn lb-close" aria-label="Close" onClick={() => box.current?.close()}><X aria-hidden /></button>

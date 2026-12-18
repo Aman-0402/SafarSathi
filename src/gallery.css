@@ -43,3 +43,37 @@
   .wall-cap { padding: 2rem 0.6rem 0.5rem; font-size: 0.72rem; line-height: 1.25; }
   .wall-icon { display: none; }
 }
+
+/* Motion */
+.wall li { transition-property: opacity, transform; }
+.fx .wall li[data-reveal] img { scale: 1.18; transition: scale 1.3s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s ease; }
+.fx .wall li[data-reveal].in img { scale: 1; }
+.fx .wall li[data-reveal] button { clip-path: inset(100% 0 0 0 round 1rem); transition: clip-path 0.9s cubic-bezier(0.7, 0, 0.2, 1), box-shadow 0.35s; }
+.fx .wall li[data-reveal].in button { clip-path: inset(-8px round 1rem); }
+.wall button:hover { box-shadow: 0 24px 40px -22px rgb(10 37 80 / 0.7); }
+.wall-icon { transform: scale(0.6) rotate(-45deg); transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.wall button:hover .wall-icon, .wall button:focus-visible .wall-icon { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .wall-bar .chip[aria-pressed="true"] { animation: chip-pop2 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .wall-bar p { animation: count-tick 0.35s ease; }
+  .lb::backdrop { animation: lb-fade 0.35s ease; backdrop-filter: blur(6px); }
+  .lb-stage img.lb-from-r { animation: lb-r 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .lb-stage img.lb-from-l { animation: lb-l 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .lb-thumbs button { transition: opacity 0.25s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s; }
+  .lb-thumbs button[aria-current] { transform: translateY(-3px) scale(1.08); }
+  .lb-cap strong { animation: lb-text 0.4s ease; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Photos drift against the scroll inside their frames. */
+    .fx .wall li[data-reveal].in img { scale: 1.1; }
+    .wall li.in img { animation: wall-par linear both; animation-timeline: view(); animation-range: cover; }
+  }
+}
+@keyframes wall-par { from { translate: 0 -4%; } to { translate: 0 4%; } }
+@keyframes chip-pop2 { from { transform: scale(0.88); } }
+@keyframes count-tick { from { opacity: 0; transform: translateY(-0.4rem); } }
+@keyframes lb-fade { from { opacity: 0; } }
+@keyframes lb-r { from { opacity: 0; transform: translateX(3rem) scale(0.97); } }
+@keyframes lb-l { from { opacity: 0; transform: translateX(-3rem) scale(0.97); } }
+@keyframes lb-text { from { opacity: 0; transform: translateY(0.5rem); } }
