@@ -22,3 +22,44 @@ a.cway:hover { border-color: var(--color-navy); transform: translateY(-2px); }
 }
 .pin-ring { transform-box: fill-box; transform-origin: center; animation: pin-ring 2s ease-out infinite; }
 @keyframes pin-ring { from { opacity: 0.7; transform: scale(0.6); } to { opacity: 0; transform: scale(2.2); } }
+
+/* Motion */
+.cway-icon { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s; }
+a.cway:hover .cway-icon { transform: rotate(-10deg) scale(1.1); }
+.cway-main .cway-icon { position: relative; }
+.cway-main .cway-icon::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--color-taxi); animation: cway-ring 2.4s ease-out infinite; }
+.cway-main { transition: box-shadow 0.3s, transform 0.2s; }
+.cway-main:hover { box-shadow: 0 18px 36px -20px rgb(180 130 0 / 0.7); }
+@keyframes cway-ring { from { opacity: 0.8; transform: scale(1); } to { opacity: 0; transform: scale(1.7); } }
+
+.ask .field { transition: border-color 0.2s, box-shadow 0.25s, transform 0.25s; }
+.ask .field:focus { transform: translateY(-1px); box-shadow: 0 0 0 4px rgb(252 191 20 / 0.35); }
+.ask .label { transition: color 0.2s; }
+.ask .label:focus-within { color: var(--color-navy); }
+.ask .btn svg { transition: transform 0.45s cubic-bezier(0.5, 0, 0.2, 1); }
+.ask .btn:hover svg { transform: translate(4px, -3px) rotate(8deg); }
+.ask-status:not(:empty) { animation: ask-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); border-left: 4px solid var(--color-taxi); padding-left: 0.75rem; }
+.ask-sent .btn svg { animation: plane-away 0.9s cubic-bezier(0.5, 0, 0.2, 1); }
+@keyframes ask-in { from { opacity: 0; transform: translateY(0.6rem); } }
+@keyframes plane-away { 40% { transform: translate(18px, -14px) scale(0.6); opacity: 0; } 41% { transform: translate(-18px, 12px) scale(0.6); } 100% { transform: none; opacity: 1; } }
+
+/* Map: blocks appear, the pin drops, two cars drive along the main road. */
+.fx .cmap .blk > rect { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.8); transition: opacity 0.5s, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.fx .cmap.in .blk > rect { opacity: 1; transform: none; }
+.fx .cmap .blk > rect:nth-child(2) { transition-delay: 0.1s; } .fx .cmap .blk > rect:nth-child(3) { transition-delay: 0.2s; }
+.fx .cmap .blk > rect:nth-child(4) { transition-delay: 0.3s; } .fx .cmap .blk > rect:nth-child(5) { transition-delay: 0.4s; }
+.fx .cmap .blk2 > rect { transition-delay: 0.25s; }
+.fx .cmap .blk2 > rect:nth-child(2) { transition-delay: 0.35s; } .fx .cmap .blk2 > rect:nth-child(3) { transition-delay: 0.45s; }
+.fx .cmap .blk2 > rect:nth-child(4) { transition-delay: 0.55s; } .fx .cmap .blk2 > rect:nth-child(5) { transition-delay: 0.65s; }
+.fx .cmap .map-pin { opacity: 0; }
+.fx .cmap.in .map-pin { animation: pin-drop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.9s forwards; }
+.map-car { transform-box: view-box; }
+@media (prefers-reduced-motion: no-preference) {
+  .map-car-a { translate: 0 138px; animation: car-east 11s linear infinite; }
+  .map-car-b { translate: 0 147px; animation: car-west 15s linear infinite 3s; }
+  .cmap .map-pin { transform-box: fill-box; transform-origin: 50% 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .map-car { display: none; } }
+@keyframes pin-drop { 0% { opacity: 0; transform: translateY(-70px) scaleY(1.2); } 55% { opacity: 1; transform: translateY(0) scaleY(0.82); } 100% { opacity: 1; transform: none; } }
+@keyframes car-east { from { transform: translateX(-40px); } to { transform: translateX(840px); } }
+@keyframes car-west { from { transform: translateX(840px) scaleX(-1); } to { transform: translateX(-40px) scaleX(-1); } }

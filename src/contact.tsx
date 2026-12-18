@@ -22,31 +22,31 @@ export function ContactMain({ hello, directions }: { hello: string; directions: 
       <div className="grid gap-4">
         <h2 className="title" data-reveal>Reach us</h2>
 
-        <a className="cway cway-main" href={hello} target="_blank" rel="noreferrer" data-reveal data-tilt>
+        <a className="cway cway-main" href={hello} target="_blank" rel="noreferrer" data-reveal="left" data-tilt>
           <span className="cway-icon"><MessageCircle size={26} aria-hidden /></span>
           <span><strong>WhatsApp</strong><span>Fastest way. Send your question or a booking.</span></span>
           {NEW_TAB}
         </a>
 
         {PLACE.phone && (
-          <a className="cway" href={`tel:+91${PLACE.phone}`} data-reveal data-tilt>
+          <a className="cway" href={`tel:+91${PLACE.phone}`} data-reveal="left" data-tilt>
             <span className="cway-icon"><Phone size={26} aria-hidden /></span>
             <span><strong>Call</strong><span>+91 {PLACE.phone}</span></span>
           </a>
         )}
 
-        <div className="cway" data-reveal>
+        <div className="cway" data-reveal="left">
           <span className="cway-icon"><Clock size={26} aria-hidden /></span>
           <span><strong>Hours</strong><span>{PLACE.hoursText}</span></span>
         </div>
 
-        <div className="cway" data-reveal>
+        <div className="cway" data-reveal="left">
           <span className="cway-icon"><MapPin size={26} aria-hidden /></span>
           <span><strong>Office</strong><span>{PLACE.address}</span></span>
         </div>
       </div>
 
-      <form className="hcard ask" onSubmit={ask} aria-label="Ask a question" data-reveal>
+      <form className={`hcard ask${sent ? " ask-sent" : ""}`} onSubmit={ask} aria-label="Ask a question" data-reveal="right">
         <div>
           <h2 className="text-2xl font-extrabold">Ask a question</h2>
           <p className="text-sm text-muted">Your message opens in WhatsApp, ready to send.</p>
@@ -59,19 +59,23 @@ export function ContactMain({ hello, directions }: { hello: string; directions: 
           <textarea className="field area" name="message" required maxLength={500} rows={4} onChange={() => setSent(false)} />
         </label>
         <button className="btn btn-taxi" type="submit"><Send size={18} aria-hidden />Send on WhatsApp{NEW_TAB}</button>
-        <p className="text-sm text-muted" role="status">{sent ? "WhatsApp should have opened. If it did not, use the WhatsApp button on the left." : ""}</p>
+        <p className="ask-status text-sm text-muted" role="status">{sent ? "WhatsApp should have opened. If it did not, use the WhatsApp button on the left." : ""}</p>
       </form>
 
       <figure className="cmap lg:col-span-2" data-reveal>
         <svg viewBox="0 0 800 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
           <rect width="800" height="300" fill="#e9eff6" />
-          <g fill="#d7e3d0"><rect x="30" y="30" width="170" height="90" rx="14" /><rect x="560" y="170" width="210" height="100" rx="14" /><rect x="610" y="24" width="150" height="80" rx="14" /></g>
-          <g fill="#f6f8fb"><rect x="230" y="30" width="120" height="90" rx="10" /><rect x="380" y="30" width="150" height="90" rx="10" /><rect x="30" y="160" width="140" height="110" rx="10" /><rect x="200" y="170" width="150" height="100" rx="10" /><rect x="380" y="170" width="150" height="100" rx="10" /></g>
+          <g fill="#d7e3d0" className="blk"><rect x="30" y="30" width="170" height="90" rx="14" /><rect x="560" y="170" width="210" height="100" rx="14" /><rect x="610" y="24" width="150" height="80" rx="14" /></g>
+          <g fill="#f6f8fb" className="blk blk2"><rect x="230" y="30" width="120" height="90" rx="10" /><rect x="380" y="30" width="150" height="90" rx="10" /><rect x="30" y="160" width="140" height="110" rx="10" /><rect x="200" y="170" width="150" height="100" rx="10" /><rect x="380" y="170" width="150" height="100" rx="10" /></g>
           <g fill="none" stroke="#fff" strokeWidth="14" strokeLinecap="round"><path d="M0 140 H800" /><path d="M215 0 V300" /><path d="M365 0 V300" /><path d="M545 0 V300" /></g>
           <path d="M0 140 H800" fill="none" stroke="#ffc414" strokeWidth="4" strokeDasharray="14 12" />
+          <g className="map-car map-car-a"><rect x="-17" y="-8" width="34" height="14" rx="5" fill="#ffc414" /><rect x="-8" y="-13" width="16" height="8" rx="3" fill="#0b2a4a" /><circle cx="-9" cy="6" r="3.5" fill="#10151e" /><circle cx="9" cy="6" r="3.5" fill="#10151e" /></g>
+          <g className="map-car map-car-b"><rect x="-17" y="-8" width="34" height="14" rx="5" fill="#8fa3bd" /><rect x="-8" y="-13" width="16" height="8" rx="3" fill="#41536d" /><circle cx="-9" cy="6" r="3.5" fill="#10151e" /><circle cx="9" cy="6" r="3.5" fill="#10151e" /></g>
           <circle className="pin-ring" cx="365" cy="140" r="18" fill="none" stroke="#0b2a4a" strokeWidth="3" />
-          <path d="M365 140 C349 118 345 108 345 98 a20 20 0 1 1 40 0 c0 10 -4 20 -20 42Z" fill="#0b2a4a" />
-          <circle cx="365" cy="98" r="8" fill="#ffc414" />
+          <g className="map-pin">
+            <path d="M365 140 C349 118 345 108 345 98 a20 20 0 1 1 40 0 c0 10 -4 20 -20 42Z" fill="#0b2a4a" />
+            <circle cx="365" cy="98" r="8" fill="#ffc414" />
+          </g>
         </svg>
         <figcaption>
           <strong>{PLACE.name} office</strong>
