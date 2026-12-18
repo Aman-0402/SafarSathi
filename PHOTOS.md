@@ -12,3 +12,4 @@ Replace them with the owner's own photos.
 | s4.webp | CC0 | https://commons.wikimedia.org/wiki/File:Croghan_Mountain_as_seen_from_a_road_to_the_NE_of_the_mountain_01.jpg |
 | s5.webp | CC0 | https://commons.wikimedia.org/wiki/File:Pangascasan_Road_in_sual.jpg |
 | s6.webp | CC0 | https://commons.wikimedia.org/wiki/File:Pine_Mountain_Road_Pine_Mountain.jpg |
+| hero-m.webp | CC0 | Crop of hero.webp for phone screens |

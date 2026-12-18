@@ -1,7 +1,7 @@
 /* Home hero: pill, quick-route chips, trust list and the booking card. */
 /* The hero fits one screen on a laptop: the card is compact and the section is as tall as the window under the header. */
 .hero2 { display: grid; align-items: center; min-height: min(56rem, calc(100svh - 5rem)); padding-block: clamp(1.25rem, 3.5svh, 3rem); }
-.hero2 > img { object-position: 50% 62%; }
+.hero2 img { object-position: 50% 62%; }
 .eyebrow { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 700; color: var(--color-taxi); }
 .hero-title { margin-top: 0.6rem; font-size: clamp(2.6rem, 3rem + 1.6vw, 4.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
 .live-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: oklch(80% 0.2 145); box-shadow: 0 0 0 0 oklch(80% 0.2 145 / 0.6); animation: live 1.8s ease-out infinite; }

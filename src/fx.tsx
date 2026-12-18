@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 /** Public files sit under the site's base path on GitHub Pages. */
 /** Natural size of each photo, so images reserve their space and the page does not jump while they load. */
-export const SIZE: Record<string, [number, number]> = { hero: [1600, 1067], s1: [640, 853], s2: [640, 427], s3: [640, 853], s4: [640, 427], s5: [640, 465], s6: [640, 480] };
+export const SIZE: Record<string, [number, number]> = { hero: [1600, 1067], "hero-m": [704, 1067], s1: [640, 853], s2: [640, 427], s3: [640, 853], s4: [640, 427], s5: [640, 465], s6: [640, 480] };
 
 export const photo = (name: string) => `${import.meta.env.BASE_URL}photos/${name}.webp`;
 

@@ -28,8 +28,11 @@ const preload: Plugin = {
       const tags: { tag: string; injectTo: "head"; attrs: Record<string, string | boolean> }[] = [];
       const font = Object.keys(ctx.bundle ?? {}).find((f) => /sora-latin-wght-normal.*\.woff2$/.test(f));
       if (font) tags.push({ tag: "link", injectTo: "head", attrs: { rel: "preload", as: "font", type: "font/woff2", href: `/SafarSathi/${font}`, crossorigin: "" } });
-      const hero = heroes[/data-page="(\w+)"/.exec(html)?.[1] ?? "home"];
-      if (hero) tags.push({ tag: "link", injectTo: "head", attrs: { rel: "preload", as: "image", type: "image/webp", href: `/SafarSathi/photos/${hero}.webp`, fetchpriority: "high" } });
+      const pageName = /data-page="(\w+)"/.exec(html)?.[1] ?? "home";
+      const hero = heroes[pageName];
+      // Home has a phone-sized hero photo, so each size is preloaded only where it is used.
+      const sized: [string, string?][] = pageName === "home" ? [["hero-m", "(max-width: 47.99rem)"], ["hero", "(min-width: 48rem)"]] : [[hero]];
+      for (const [name, media] of sized) tags.push({ tag: "link", injectTo: "head", attrs: { rel: "preload", as: "image", type: "image/webp", href: `/SafarSathi/photos/${name}.webp`, fetchpriority: "high", ...(media ? { media } : {}) } });
       return tags;
     },
   },

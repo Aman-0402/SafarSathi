@@ -20,7 +20,8 @@ html, body { overflow-x: clip; }
 
 /* Full width photo behind a heading, slowly zooming. */
 .hero-photo { position: relative; isolation: isolate; overflow: clip; }
-.hero-photo > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; animation: ken 18s ease-in-out infinite alternate; }
+.hero-photo picture { display: contents; }
+.hero-photo > img, .hero-photo > picture > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; animation: ken 18s ease-in-out infinite alternate; }
 .hero-photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--shade); }
 @keyframes ken { to { transform: scale(1.12); } }
 
@@ -110,6 +111,7 @@ html.lenis { scroll-behavior: auto; }
 .marquee-track { display: flex; width: max-content; gap: 2.5rem; font-size: clamp(3rem, 8vw, 7rem); font-weight: 800; line-height: 1.1; text-transform: uppercase; white-space: nowrap;
   color: transparent; -webkit-text-stroke: 2px color-mix(in oklab, var(--accent) 70%, transparent); animation: marq 38s linear infinite; }
 .marquee-track.rev { animation-direction: reverse; -webkit-text-stroke-color: color-mix(in oklab, var(--color-navy) 38%, transparent); margin-top: 0.25rem; }
+.marquee-track span::before { content: attr(data-w); } /* text comes from CSS so it is not read as page text; the band is decoration */
 .marquee-track span { display: flex; align-items: center; gap: 2.5rem; }
 .marquee-track i { width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--accent); }
 @keyframes marq { to { transform: translateX(-25%); } }

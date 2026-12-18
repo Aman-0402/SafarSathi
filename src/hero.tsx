@@ -38,7 +38,10 @@ export function Hero() {
   return (
     <div className="bg-navy text-white">
       <section className="hero-photo hero2 [--shade:linear-gradient(100deg,color-mix(in_oklab,var(--color-navy)_94%,transparent),color-mix(in_oklab,var(--color-navy)_62%,transparent)_60%,color-mix(in_oklab,var(--color-navy)_45%,transparent))]">
-        <img src={photo("hero")} alt="" width={1600} height={1067} fetchPriority="high" />
+        <picture>
+          <source media="(max-width: 47.99rem)" srcSet={photo("hero-m")} />
+          <img src={photo("hero")} alt="" width={1600} height={1067} fetchPriority="high" />
+        </picture>
         <div className="wrap grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
           <div>
             <p className="eyebrow"><span className="live-dot" aria-hidden />{PLACE.tagline}</p>

@@ -125,7 +125,7 @@ export function Marquee({ words }: { words: string[] }) {
     <div className="marquee" aria-hidden>
       {[false, true].map((rev) => (
         <div key={String(rev)} className={`marquee-track ${rev ? "rev" : ""}`}>
-          {row.map((w, i) => <span key={i}>{rev ? words[(i + 2) % words.length] : w}<i /></span>)}
+          {row.map((w, i) => <span key={i} data-w={rev ? words[(i + 2) % words.length] : w}><i /></span>)}
         </div>
       ))}
     </div>

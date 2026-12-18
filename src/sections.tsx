@@ -1,6 +1,6 @@
 import { Plus } from "lucide-react";
 import type { ReactNode } from "react";
-import { photo } from "./fx";
+import { photo, SIZE } from "./fx";
 
 /** Three numbered steps joined by a line that fills as the section scrolls into view. */
 export function Steps({ title, steps }: { title: string; steps: [string, string][] }) {
@@ -41,7 +41,7 @@ export function Faq({ items }: { items: [string, string][] }) {
 export function Band({ image, title, children }: { image: string; title: string; children: ReactNode }) {
   return (
     <section className="band">
-      <div className="drift"><img src={photo(image)} alt="" loading="lazy" /></div>
+      <div className="drift"><img src={photo(image)} alt="" width={SIZE[image]?.[0]} height={SIZE[image]?.[1]} loading="lazy" /></div>
       <div className="wrap band-text" data-reveal="zoom">
         <h2 className="title">{title}</h2>
         <div className="band-actions">{children}</div>
