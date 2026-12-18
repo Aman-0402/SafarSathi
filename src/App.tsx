@@ -6,6 +6,7 @@ import { Band, Faq } from "./sections";
 import { PhotoWall } from "./gallery";
 import { ContactMain } from "./contact";
 import { href, page } from "./nav";
+import { MiniTaxi } from "./minitaxi";
 import { Marquee, Stats, useFlair } from "./flair";
 import { TripMap, STATS, WORDS } from "./extras";
 import { Hero } from "./hero";
@@ -37,7 +38,7 @@ export default function App() {
       <a href="#main" className="skip">Skip to content</a>
       <header className="site-head sticky top-0 z-20 bg-navy/95 text-white backdrop-blur">
         <div className="wrap flex items-center justify-between gap-3 py-3">
-          <a href={href("")} className="flex items-center gap-2 text-xl font-extrabold"><CarFront className="text-taxi" aria-hidden />{PLACE.name}</a>
+          <a href={href("")} className="logo flex items-center gap-2 text-xl font-extrabold"><CarFront className="logo-car text-taxi" aria-hidden />{PLACE.name}</a>
           <nav aria-label="Pages" className="hidden gap-6 text-sm font-semibold md:flex">
             {NAV.map(([label, slug]) => <a key={label} href={href(slug)} aria-current={slug === current ? "page" : undefined} className="navlink">{label}</a>)}
           </nav>
@@ -106,21 +107,22 @@ export default function App() {
         )}
       </main>
 
-      <footer className="bg-navy pb-24 pt-8 text-sm text-white/80 md:pb-8">
-        <div className="wrap grid gap-6 md:grid-cols-3">
-          <div>
+      <footer className="site-foot bg-navy pb-24 text-sm text-white/80 md:pb-8">
+        <div className="foot-road" aria-hidden><span className="foot-taxi"><MiniTaxi id="foot" /></span></div>
+        <div className="wrap grid gap-6 pt-8 md:grid-cols-3">
+          <div data-reveal>
             <p className="text-lg font-extrabold text-white">{PLACE.name}</p>
             <p>{PLACE.tagline}</p>
             <p className="mt-2">{PLACE.hoursText}</p>
           </div>
-          <nav aria-label="Footer pages" className="flex flex-wrap gap-x-5 gap-y-1">
-            {NAV.map(([label, slug]) => <a key={label} href={href(slug)} className="hover:underline">{label}</a>)}
+          <nav aria-label="Footer pages" className="flex flex-wrap gap-x-5 gap-y-1" data-reveal>
+            {NAV.map(([label, slug]) => <a key={label} href={href(slug)} className="flink">{label}</a>)}
           </nav>
-          <p className="md:text-right">Website by <a className="font-bold text-taxi underline" href={whatsappUrl(DEVELOPER.phone, `I want a website like ${PLACE.name}.`)} target="_blank" rel="noreferrer">{DEVELOPER.name}<span className="sr-only"> (opens in a new tab)</span></a></p>
+          <p className="md:text-right" data-reveal>Website by <a className="font-bold text-taxi underline" href={whatsappUrl(DEVELOPER.phone, `I want a website like ${PLACE.name}.`)} target="_blank" rel="noreferrer">{DEVELOPER.name}<span className="sr-only"> (opens in a new tab)</span></a></p>
         </div>
       </footer>
 
-      <nav aria-label="Quick actions" className="fixed inset-x-0 bottom-0 flex gap-2 border-t border-line bg-white p-3 md:hidden">
+      <nav aria-label="Quick actions" className="quickbar fixed inset-x-0 bottom-0 flex gap-2 border-t border-line bg-white p-3 md:hidden">
         {PLACE.phone && <a className="btn flex-1" href={`tel:+91${PLACE.phone}`}><Phone size={18} aria-hidden />Call</a>}
         <a className="btn flex-1" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp<span className="sr-only"> (opens in a new tab)</span></a>
         <a className="btn btn-taxi flex-1" href={page === "home" ? "#book" : href("#book")}>Book a cab</a>

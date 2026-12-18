@@ -104,3 +104,11 @@
     }
   }
 }
+
+/* Phone quick-action bar slides up once the page starts to move (it stays in place where scroll-driven animation is not supported). */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) and (max-width: 47.99rem) {
+    .quickbar { animation: quick-up linear both; animation-timeline: scroll(root); animation-range: 40px 260px; }
+    @keyframes quick-up { from { translate: 0 100%; } to { translate: 0 0; } }
+  }
+}

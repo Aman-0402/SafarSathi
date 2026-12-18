@@ -73,3 +73,33 @@ main:focus { outline: none; }
 @media (max-width: 47.99rem) {
   header nav[aria-label="Pages (phone)"] { gap: 0.9rem; font-size: 0.8rem; }
 }
+
+/* Header and footer motion. */
+.logo-car { transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.logo:hover .logo-car { transform: translateX(5px) rotate(-6deg) scale(1.12); }
+.navlink { transition: color 0.2s, transform 0.25s cubic-bezier(0.23, 1, 0.32, 1); }
+.navlink:hover { transform: translateY(-1px); }
+.navlink[aria-current="page"]::after { height: 3px; border-radius: 2px; background: var(--color-taxi); }
+
+.foot-road { position: relative; height: 2.6rem; overflow: hidden; border-bottom: 2px dashed rgb(252 191 20 / 0.55); background: linear-gradient(rgb(255 255 255 / 0.04), transparent); }
+.foot-taxi { position: absolute; bottom: -0.2rem; left: -6rem; width: 5rem; animation: foot-drive 22s linear infinite; }
+.foot-taxi .mt-wheel { animation: foot-roll 0.9s linear infinite; }
+@keyframes foot-drive { to { left: 100%; } }
+@keyframes foot-roll { to { rotate: 360deg; } }
+.flink { position: relative; display: inline-block; transition: color 0.2s, transform 0.25s cubic-bezier(0.23, 1, 0.32, 1); }
+.flink::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--color-taxi); clip-path: inset(0 100% 0 0); transition: clip-path 0.3s cubic-bezier(0.23, 1, 0.32, 1); }
+.flink:hover { color: #fff; transform: translateY(-2px); }
+.flink:hover::after { clip-path: inset(0); }
+.site-foot a.underline { transition: letter-spacing 0.25s; }
+.site-foot a.underline:hover { letter-spacing: 0.02em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:is(.no-intro, .intro-leaving) .site-head .logo, html:is(.no-intro, .intro-leaving) .site-head .btn-taxi, html:is(.no-intro, .intro-leaving) .site-head .navlink { animation: head-drop 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  html:is(.no-intro, .intro-leaving) .site-head .navlink:nth-child(1) { animation-delay: 0.12s; }
+  html:is(.no-intro, .intro-leaving) .site-head .navlink:nth-child(2) { animation-delay: 0.18s; }
+  html:is(.no-intro, .intro-leaving) .site-head .navlink:nth-child(3) { animation-delay: 0.24s; }
+  html:is(.no-intro, .intro-leaving) .site-head .navlink:nth-child(4) { animation-delay: 0.3s; }
+  html:is(.no-intro, .intro-leaving) .site-head .navlink:nth-child(5) { animation-delay: 0.36s; }
+  html:is(.no-intro, .intro-leaving) .site-head .btn-taxi { animation-delay: 0.4s; }
+}
+@keyframes head-drop { from { opacity: 0; transform: translateY(-0.9rem); } }
