@@ -127,6 +127,8 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Still to do
 
+- Home mobile speed: a trace (4x CPU, slow 4G) shows the page mount is the cost: ~300 ms of React render, then one full relayout of ~1,240 elements (~400 ms) and ~165 ms of style recalc, at about 2 s. Live Lighthouse blocking time swings 300 to 1,500 ms depending on whether that lands before the page counts as interactive. Idea: `content-visibility: auto` on plain below-the-fold sections (FAQ, footer, bands; not the pinned ride scene), or fewer SVG nodes in the trip pictures and ride scene. Re-test with several runs.
+
 - Real business name, phone number, address and prices from the client (`src/site.ts`).
 - The owner's own photos in place of the stock ones.
 - Uptime monitoring (needs an outside service).
