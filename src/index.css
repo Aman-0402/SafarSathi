@@ -93,10 +93,10 @@ header .menu-panel a { display: flex; align-items: center; gap: 0.9rem; min-heig
 .navlink:hover { transform: translateY(-1px); }
 .navlink[aria-current="page"]::after { height: 3px; border-radius: 2px; background: var(--color-taxi); }
 
-.foot-road { position: relative; height: 2.6rem; overflow: hidden; border-bottom: 2px dashed rgb(252 191 20 / 0.55); background: linear-gradient(rgb(255 255 255 / 0.04), transparent); }
-.foot-taxi { position: absolute; bottom: -0.2rem; left: -6rem; width: 5rem; animation: foot-drive 22s linear infinite; }
+.foot-road { position: relative; container-type: inline-size; height: 2.6rem; overflow: hidden; border-bottom: 2px dashed rgb(252 191 20 / 0.55); background: linear-gradient(rgb(255 255 255 / 0.04), transparent); }
+.foot-taxi { position: absolute; bottom: -0.2rem; left: 0; translate: -6rem 0; width: 5rem; will-change: translate; animation: foot-drive 22s linear infinite; }
 .foot-taxi .mt-wheel { animation: foot-roll 0.9s linear infinite; }
-@keyframes foot-drive { to { left: 100%; } }
+@keyframes foot-drive { to { translate: 100cqw 0; } }
 @keyframes foot-roll { to { rotate: 360deg; } }
 .flink { position: relative; display: inline-block; transition: color 0.2s, transform 0.25s cubic-bezier(0.23, 1, 0.32, 1); }
 .flink::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--color-taxi); clip-path: inset(0 100% 0 0); transition: clip-path 0.3s cubic-bezier(0.23, 1, 0.32, 1); }
