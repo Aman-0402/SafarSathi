@@ -1,4 +1,5 @@
-import { CarFront, MessageCircle, Phone } from "lucide-react";
+import { useEffect, useState } from "react";
+import { CarFront, ChevronRight, House, Images, Info, Mail, Menu, MessageCircle, Phone, Route, X } from "lucide-react";
 import { whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
 import { photo, PhotoStrip, useFx, Words } from "./fx";
@@ -17,7 +18,45 @@ import { Promises, Reach, Story } from "./about";
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question.`);
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
 const NAV = [["Home", ""], ["Routes and cars", "rides/"], ["About", "about/"], ["Gallery", "gallery/"], ["Contact", "contact/"]] as const;
+const NAV_ICONS = [House, Route, Info, Images, Mail];
 const current = { home: "", main: "rides/", about: "about/", gallery: "gallery/", contact: "contact/" }[page];
+
+/* Phone menu: one button opens a panel with every page; closes on Escape, outside tap or a link tap. */
+function PhoneMenu() {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const wide = window.matchMedia("(min-width: 48rem)");
+    const grow = () => wide.matches && setOpen(false);
+    document.addEventListener("keydown", key);
+    wide.addEventListener("change", grow);
+    return () => { document.removeEventListener("keydown", key); wide.removeEventListener("change", grow); };
+  }, [open]);
+  return (
+    <div className="phone-menu md:hidden" data-open={open || undefined}>
+      <button type="button" className="menu-btn" aria-expanded={open} aria-controls="phone-pages" onClick={() => setOpen(!open)}>
+        <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+        {open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
+      </button>
+      <div className="menu-scrim" onClick={() => setOpen(false)} aria-hidden />
+      <nav id="phone-pages" aria-label="Pages (phone)" className="menu-panel" inert={!open}>
+        <ul>
+          {NAV.map(([label, slug], i) => {
+            const Icon = NAV_ICONS[i];
+            return (
+              <li key={label} style={{ "--i": i } as React.CSSProperties}>
+                <a href={href(slug)} aria-current={slug === current ? "page" : undefined} onClick={() => setOpen(false)}>
+                  <Icon size={20} aria-hidden /><span>{label}</span><ChevronRight size={18} aria-hidden className="menu-go" />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </div>
+  );
+}
 
 export default function App() {
   useFx();
@@ -42,11 +81,9 @@ export default function App() {
           <nav aria-label="Pages" className="hidden gap-6 text-sm font-semibold md:flex">
             {NAV.map(([label, slug]) => <a key={label} href={href(slug)} aria-current={slug === current ? "page" : undefined} className="navlink">{label}</a>)}
           </nav>
-          <a className="btn btn-taxi" href={page === "home" ? "#book" : href("#book")}>Book a cab</a>
+          <a className="btn btn-taxi max-md:hidden" href={page === "home" ? "#book" : href("#book")}>Book a cab</a>
+          <PhoneMenu />
         </div>
-        <nav aria-label="Pages (phone)" className="wrap flex gap-5 overflow-x-auto pb-2 text-sm font-bold whitespace-nowrap md:hidden">
-          {NAV.map(([label, slug]) => <a key={label} href={href(slug)} aria-current={slug === current ? "page" : undefined} className="navlink">{label}</a>)}
-        </nav>
       </header>
 
       <main id="main" tabIndex={-1}>
