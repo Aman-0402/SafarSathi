@@ -32,6 +32,11 @@
   .rcard { padding: 1.1rem; }
   .fare-table tbody th, .fare-table thead th:first-child { position: sticky; left: 0; z-index: 1; background: #fff; box-shadow: 1px 0 0 var(--color-line); }
   .fare-table thead th:first-child { background: var(--color-navy); }
+  /* only the chosen car's column, so the whole table fits */
+  .fare-table table { min-width: 0; }
+  .fare-table th, .fare-table td { padding: 0.75rem 0.65rem; }
+  .fare-table tbody th { white-space: normal; }
+  .fare-table tr > :nth-child(n+3):not([data-on]) { display: none; }
 }
 
 /* Motion: sliding trip switch, glowing bar tips, card hover glow, fare table that lights its row and column. */

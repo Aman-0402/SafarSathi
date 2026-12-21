@@ -75,8 +75,8 @@ export function RoutePlanner() {
       </div>
 
       <h3 className="mt-12 text-2xl font-extrabold" data-reveal>All fares at a glance</h3>
-      <p className="mt-1 text-sm text-muted">{round ? "Round trip" : "One way"} estimates. Tolls and parking are extra.</p>
-      <div className="fare-table" role="region" aria-label="Fare table, scrolls sideways on small screens" tabIndex={0}>
+      <p className="mt-1 text-sm text-muted">{round ? "Round trip" : "One way"} estimates. Tolls and parking are extra.<span className="sm:hidden"> Choose a car above to see its fares.</span></p>
+      <div className="fare-table" role="region" aria-label="Fare table" tabIndex={0}>
         <table>
           <thead>
             <tr><th scope="col">Route</th><th scope="col">Distance</th>{PLACE.cars.map((c) => <th scope="col" key={c.id} data-on={c.id === carId || undefined}>{c.name}<span>Rs {c.perKm}/km</span></th>)}</tr>
