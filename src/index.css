@@ -65,6 +65,7 @@ main:focus { outline: none; }
 
 /* Phone menu: button in the header opens a panel with every page. */
 .phone-menu { display: flex; }
+@media (min-width: 48rem) { .phone-menu { display: none; } }
 .menu-btn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 0.8rem; background: rgb(255 255 255 / 0.1); color: #fff; transition: background-color 0.2s, transform 0.15s; }
 .menu-btn:active { transform: scale(0.92); }
 .phone-menu[data-open] .menu-btn { background: var(--color-taxi); color: var(--color-ink); }

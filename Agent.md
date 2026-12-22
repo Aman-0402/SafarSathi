@@ -80,6 +80,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-23: Fix: the phone menu button showed beside the desktop links (an unlayered `.phone-menu { display: flex }` beat Tailwind's `md:hidden`). It is now hidden from 768px up (`src/index.css`). Checked at 320 to 1920px.
 - 2026-12-22: `recover.ts` (a build plugin) adds `recover.js` to every page: if a script or stylesheet of the site 404s after a deploy (old cached HTML), the page reloads once by itself instead of staying blank.
 - 2026-12-21: Fare table on phones shows the chosen car's column only, so it fits without sliding sideways (`src/rides.css`).
 - 2026-12-19: Speed fix after a live Lighthouse run showed Home mobile blocking time jumping. The footer taxi now moves with `translate` (compositor) instead of the `left` property (layout every frame, forever), and the grey photo placeholder sheen stops after 5 loops instead of running for ever under loaded photos. Lighthouse scores vary a lot run to run on Pages (Home mobile 72 to 98 with no change), so judge by several runs.
