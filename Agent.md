@@ -139,3 +139,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 - The owner's own photos in place of the stock ones.
 - Uptime monitoring (needs an outside service).
 - Re-run an axe scan after any layout change; contrast over photos is only partly checked by tools.
+
+## Copyright header
+
+Every source file starts with the copyright notice from LICENSE (`/*! ... */` in ts, tsx, js, mjs and css; an HTML comment in html). Put the same notice at the top of every new file and never remove it. Keep `LICENSE`, the README section and the package.json author and license fields.
